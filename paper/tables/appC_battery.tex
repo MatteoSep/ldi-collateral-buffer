@@ -1,0 +1,43 @@
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Full backtest battery, all rules as estimated.} $p_{uc}$ is
+Kupiec's unconditional coverage test, $p_{cc}$ Christoffersen's conditional
+coverage test, $p_{DQ}$ the Engle--Manganelli dynamic quantile test with four
+lags. $\beta$ is the slope of the exhaustion indicator on log volatility with
+its $z$. Note the UK nominal flat rule at $\alpha=95$: $p_{cc}=0.115$, not
+rejected, while $\beta=2.141$ with $z=7.44$.}
+\label{tab:appC}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llllrrrrrrr}
+\toprule
+Series & $\alpha$ & Rule & $\bar B$ & Exh. & Rate \% & $p_{uc}$ & $p_{cc}$ & $p_{DQ}$ & $\beta$ & $z$\\
+\midrule
+UK 25y real & 95 & flat & 11.92 & 85 & 7.60 & $<$0.001 & $<$0.001 & $<$0.001 & 1.461 & 6.33 \\
+ &  & cond.\ $w{=}1$ & 15.35 & 51 & 4.56 & 0.495 & 0.772 & 0.935 & 0.248 & 0.73 \\
+ &  & power, $\gamma$ OOS & 14.08 & 60 & 5.37 & 0.578 & 0.637 & 0.737 & 0.606 & 2.10 \\
+ &  & shrink.\ $w{=}0.629$ & 14.08 & 59 & 5.28 & 0.673 & 0.804 & 0.038 & 0.889 & 3.25 \\
+\addlinespace
+UK 25y real & 99 & flat & 19.28 & 32 & 2.86 & $<$0.001 & $<$0.001 & $<$0.001 & 1.363 & 4.26 \\
+ &  & cond.\ $w{=}1$ & 25.75 & 12 & 1.07 & 0.808 & 0.280 & 0.028 & 0.024 & 0.03 \\
+ &  & power, $\gamma$ OOS & 22.63 & 16 & 1.43 & 0.174 & 0.189 & 0.094 & 0.314 & 0.54 \\
+ &  & shrinkage w$=$0.517 (matched) & 22.63 & 14 & 1.25 & 0.415 & 0.273 & 0.068 & 0.161 & 0.25 \\
+\addlinespace
+UK 25y nominal & 95 & flat & 15.35 & 77 & 6.30 & 0.044 & 0.115 & $<$0.001 & 2.141 & 7.44 \\
+ &  & cond.\ $w{=}1$ & 16.32 & 73 & 5.97 & 0.129 & 0.242 & 0.502 & 0.084 & 0.25 \\
+ &  & power, $\gamma$ OOS & 16.22 & 66 & 5.40 & 0.525 & 0.794 & 0.006 & 0.819 & 2.57 \\
+ &  & shrink.\ $w{=}0.899$ & 16.22 & 71 & 5.81 & 0.205 & 0.370 & 0.504 & 0.248 & 0.74 \\
+\addlinespace
+EUR AAA 30y & 95 & flat & 16.88 & 45 & 5.17 & 0.816 & 0.001 & $<$0.001 & 3.114 & 5.48 \\
+ &  & cond.\ $w{=}1$ & 17.07 & 35 & 4.02 & 0.172 & 0.090 & 0.455 & 0.273 & 0.53 \\
+ &  & power, $\gamma$ OOS & 16.66 & 39 & 4.48 & 0.476 & 0.762 & 0.592 & 0.472 & 0.97 \\
+ &  & shrink.\ $w{=}0.5$ & 16.97 & 35 & 4.02 & 0.172 & 0.066 & 0.048 & 1.487 & 2.76 \\
+\addlinespace
+US 30y (GSW) & 95 & flat & 22.08 & 68 & 3.82 & 0.017 & 0.010 & 0.034 & 2.406 & 5.64 \\
+ &  & cond.\ $w{=}1$ & 19.84 & 92 & 5.17 & 0.750 & 0.886 & 0.058 & $-$1.107 & $-$2.73 \\
+ &  & power, $\gamma$ OOS & 19.89 & 78 & 4.38 & 0.220 & 0.458 & 0.593 & $-$0.368 & $-$0.88 \\
+ &  & shrink.\ $w{=}0.980$ & 19.89 & 89 & 5.00 & 0.996 & 0.974 & 0.156 & $-$0.971 & $-$2.38 \\
+\addlinespace
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,37 @@
+\begin{table}[htbp]
+\centering
+\caption{\textbf{The prescribed second-order calculation overstates resilience,
+always.} Zero-coupon exposure of maturity $T$, Bank of England nominal curve at
+31 March 2025, parallel rise of $B$ basis points. Loss is in per cent of gross
+exposure; $L$ is the maximum leverage at which net asset value reaches zero;
+$B_{\text{true}}$ is the rise the fund actually withstands when the prescribed
+calculation reports $B$. The error is one-signed by construction and grows with
+duration and with the size of the shock. At $T=25$, $B=400$ the truncated
+formula returns exactly 50.00\% and a leverage cap of exactly $2.000\times$:
+that is the maximum the quadratic can represent, and beyond $B=1/D$ it reports a
+\emph{smaller} loss for a larger rise.}
+\label{tab:appI}
+\small
+\begin{tabular}{rrrrrrrrr}
+\toprule
+$T$ & $B$ (bp) & Loss exact & Loss 2nd & Err.\ pp & $L$ exact & $L$ 2nd & $B_{\text{true}}$ & Overstate\\
+\midrule
+15 & 250 & 31.27 & 30.47 & $-$0.80 & 3.20 & 3.28 & 242 & 8 \\
+15 & 300 & 36.24 & 34.88 & $-$1.36 & 2.76 & 2.87 & 286 & 14 \\
+15 & 350 & 40.84 & 38.72 & $-$2.13 & 2.45 & 2.58 & 326 & 24 \\
+15 & 400 & 45.12 & 42.00 & $-$3.12 & 2.22 & 2.38 & 363 & 37 \\
+20 & 250 & 39.35 & 37.50 & $-$1.85 & 2.54 & 2.67 & 235 & 15 \\
+20 & 300 & 45.12 & 42.00 & $-$3.12 & 2.22 & 2.38 & 272 & 28 \\
+20 & 350 & 50.34 & 45.50 & $-$4.84 & 1.99 & 2.20 & 303 & 47 \\
+20 & 400 & 55.07 & 48.00 & $-$7.07 & 1.82 & 2.08 & 327 & 73 \\
+25 & 250 & 46.47 & 42.97 & $-$3.50 & 2.15 & 2.33 & 225 & 25 \\
+25 & 300 & 52.76 & 46.88 & $-$5.89 & 1.90 & 2.13 & 253 & 47 \\
+25 & 350 & 58.31 & 49.22 & $-$9.10 & 1.72 & 2.03 & 271 & 79 \\
+25 & 400 & 63.21 & 50.00 & $-$13.21 & 1.58 & 2.00 & 277 & 123 \\
+30 & 250 & 52.76 & 46.88 & $-$5.89 & 1.90 & 2.13 & 211 & 39 \\
+30 & 300 & 59.34 & 49.50 & $-$9.84 & 1.69 & 2.02 & 228 & 72 \\
+30 & 350 & 65.01 & 49.88 & $-$15.13 & 1.54 & 2.00 & 230 & 120 \\
+30 & 400 & 69.88 & 48.00 & $-$21.88 & 1.43 & 2.08 & 218 & 182 \\
+\bottomrule
+\end{tabular}
+\end{table}

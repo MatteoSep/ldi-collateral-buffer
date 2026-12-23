@@ -1,0 +1,29 @@
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Critical values calibrated under a block-shuffle null},
+500 draws, by rule. The asymptotic 5\% critical value of 1.96 is wrong here:
+under a null that preserves the persistence of both the exhaustion indicator and
+log volatility, the nominal 5\% test rejects in 32\% of draws. The calibrated
+values are computed \emph{per rule} because the inflation depends on how
+clustered a rule's exhaustions are; applying the flat rule's critical value to
+the conditional rule would acquit the latter by mistake on the two series where
+it over-corrects.}
+\label{tab:appF}
+\small
+\begin{tabular}{llrrrrl}
+\toprule
+Series & Rule & $z$ obs. & $L=21$ & $L=63$ & $L=126$ & Verdict\\
+\midrule
+UK 25y real & flat & 6.33 & 3.32 & 3.98 & 3.82 & rejected, all $L$ \\
+UK 25y real & conditional & 0.73 & 2.12 & 2.20 & 2.27 & not rejected \\
+UK 25y nominal & flat & 7.44 & 3.10 & 3.85 & 4.02 & rejected, all $L$ \\
+UK 25y nominal & conditional & 0.25 & 2.13 & 1.99 & 1.78 & not rejected \\
+UK 20y nominal & flat & 6.14 & 2.74 & 2.91 & 3.19 & rejected, all $L$ \\
+UK 20y nominal & conditional & $-$2.41 & 1.97 & 1.90 & 1.97 & rejected, all $L$ \\
+EUR AAA 30y & flat & 5.48 & 2.56 & 3.22 & 3.09 & rejected, all $L$ \\
+EUR AAA 30y & conditional & 0.53 & 2.02 & 1.72 & 1.62 & not rejected \\
+US 30y (GSW) & flat & 5.64 & 2.17 & 2.47 & 2.51 & rejected, all $L$ \\
+US 30y (GSW) & conditional & $-$2.73 & 1.52 & 1.65 & 1.76 & rejected, all $L$ \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,23 @@
+\begin{table}[htbp]
+\centering
+\caption{\textbf{The $\sqrt{n/\mathrm{ENS}}$ rule of thumb, tested and rejected
+on tail quantiles.} ENS is the closed form under equation~\eqref{eq:ens} for
+exponential decay. Predicted is what the rule of thumb says the standard error of
+the 95th percentile should be inflated by relative to an equally weighted sample
+of the same length; empirical is what resampling the actual five-day changes
+returns. The rule understates the cost of weighting at every decay rate, and by
+more the harder the weighting bites. This is one of the six falsified hypotheses
+of Appendix~\ref{app:J}, and it is why ENS is used here as a diagnostic and never
+as a substitute for the bootstrap.}
+\label{tab:appG}
+\small
+\begin{tabular}{rrrrr}
+\toprule
+$\lambda$ & ENS & predicted & empirical & understated by\\
+\midrule
+0.99 & 270.5 & 5.03 & 7.15 & 1.42$\times$\\
+0.97 & 89.2 & 8.76 & 15.17 & 1.73$\times$\\
+0.94 & 43.9 & 12.48 & 30.13 & 2.41$\times$\\
+\bottomrule
+\end{tabular}
+\end{table}

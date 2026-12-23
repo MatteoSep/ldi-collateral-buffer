@@ -1,0 +1,1256 @@
+% =====================================================================
+%  Quant Awards 2026 — body.  ANONYMOUS.  No name anywhere in this file.
+%  Compile: pdflatex paper.tex  (twice, for cross-references)
+%  Scrub metadata before submission:  exiftool -all= -overwrite_original
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[round,authoryear]{natbib}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage[font=small,labelfont=bf,skip=4pt]{caption}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{pdftitle={},pdfauthor={},pdfsubject={},pdfkeywords={},
+            pdfcreator={},pdfproducer={}}
+% pdfTeX writes /PTEX.FileName, /PTEX.PageNumber and /PTEX.InfoDict for every
+% included pdf, and /PTEX.Fullbanner in the document info.  None of it is
+% identifying, but it is build residue and the checklist says the info
+% dictionary is clean, so it is suppressed at source rather than stripped after.
+\pdfsuppressptexinfo=-1
+\pdftrailerid{}
+
+\linespread{1.15}
+\setlength{\parskip}{0pt}
+% display and float spacing tightened from the article defaults; purely
+% typographic, no content is displaced
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{14pt plus 2pt minus 3pt}
+\setlength{\floatsep}{12pt plus 2pt minus 2pt}
+\setlength{\intextsep}{12pt plus 2pt minus 2pt}
+% float placement: the article defaults produced one float-only page in the
+% appendix with 130pt of white between two floats.  These let more floats sit
+% on pages that also carry text, and collect any residual slack at the foot of
+% a float page instead of sandwiching it between the floats.
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.50}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.90}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{14pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
+% heading spacing, moderately tighter than the article defaults
+% (3.5ex/2.3ex and 3.25ex/1.5ex); purely typographic
+\usepackage{titlesec}
+\titlespacing*{\section}{0pt}{2.4ex plus 0.6ex minus 0.3ex}{1.3ex plus 0.2ex}
+\titlespacing*{\subsection}{0pt}{2.0ex plus 0.5ex minus 0.3ex}{1.0ex plus 0.2ex}
+\bibpunct{(}{)}{;}{a}{}{,}
+
+\newcommand{\bp}{\,\text{bp}}
+% \pounds must work in maths as well as text: \textsterling alone is
+% silently dropped inside $...$, which left eight sterling figures in the
+% appendices with no currency symbol.  Verified by rendering, 24 Aug 2026.
+\renewcommand{\pounds}{\text{\textsterling}}
+
+\title{}\author{}\date{}
+
+\begin{document}
+
+% ------------------------------------------------- title and abstract page
+\thispagestyle{empty}
+\vspace*{6pt}
+\begin{center}
+{\LARGE\bfseries The Confidence Level of a Fixed\\[2pt] Collateral Buffer\par}
+\vspace{10pt}
+{\large Coverage and procyclicality in the UK\\ liability-driven investment regime\par}
+\end{center}
+\vspace{34pt}
+
+% ------------------------------------------------------------- abstract
+\begin{center}
+\begin{minipage}{0.92\textwidth}
+\small
+\noindent\textbf{Abstract.} UK defined benefit schemes hedge interest-rate risk
+with leveraged liability-driven investment, and three regulators now set a resilience buffer for those hedges, expressed
+as a fixed rise in gilt yields. One of them describes its own calibration as
+guided by analytical evidence and judgement; the confidence level such a
+buffer delivers has never been measured. This paper measures it, importing to
+the pension buffer the anti-procyclicality apparatus the Bank of England and
+ESMA already apply to central counterparty margin. On Bank of England gilt
+curves, out of sample from 2004 to 2026, a flat buffer scaled to the closest
+attainable 5\% unconditional coverage delivers a fitted 98.1\% confidence at the
+tenth percentile of rate volatility and 91.9\% at the ninetieth, against a
+nominal 95\%: a logit slope on log volatility of 1.664 where zero would be
+correct conditional coverage. Scaling the buffer by realised volatility removes
+the dependence (slope 0.146) for 2.1\% more average buffer, but raises the
+largest five-day rise in the requirement from 0.35 to 55.20 basis points:
+\pounds55.7bn of contingent liquidity across the universe against \pounds0.3bn
+of permanent capital. The binding cost is liquidity timing rather than capital,
+and since the same rule over-corrects on US thirty-year yields, it is the
+frontier that transfers and not the rule.
+\end{minipage}
+\end{center}
+\vspace*{\fill}
+\newpage
+\setcounter{page}{1}
+
+% --------------------------------------------------------------------- 1
+\section{Introduction}
+
+On 27 September 2022 the twenty-five-year UK real spot rate completed a
+five-day rise of $174.0\bp$, the largest in the Bank of England's archive, in a
+series that begins in 1998. Pension schemes sold gilts into the move to meet
+collateral calls on leveraged liability hedges. The episode was not a solvency
+event. Over the twelve months to November 2022 the Pension Protection Fund's
+7800 universe lost \pounds369.9bn of assets against \pounds660.0bn of liabilities
+on the Fund's statutory section 179 basis, and its aggregate funding ratio rose
+by 29.1 percentage
+points \citep{ppf7800}. Schemes sold the asset that was making them solvent, because
+the hedge delivering that solvency demanded cash faster than they could raise
+it.
+
+The regulatory response fixed the buffer, and has kept it fixed
+\citep{fpc2026,fpc2026jul}. The Pensions Regulator's guidance \citep{tpr2023} sets
+an operational component and a market stress component and works an example at
+100 and $250\bp$, while the Central Bank of
+Ireland and the CSSF impose a floor on the yield rise a sterling LDI fund must
+withstand ``before its net asset value (NAV) turns negative''
+\citep{cbi2023,cssf2023}. The requirement is stated in basis points, is the same
+on every day, and was calibrated by analytical evidence and judgement, as the
+Central Bank of Ireland says in the consultation that set it.
+
+A buffer stated in basis points is a quantile promise that the fund survives a
+move of a given size, which is meaningful only against the distribution of moves, and
+that distribution is not the same on every day. A
+fixed buffer therefore has no confidence level. It has one per volatility state,
+and nothing in the regime pins down which is being promised. That is the
+predicament of a value-at-risk model never backtested, over a position that is
+the entire hedged liability of a universe holding \pounds1{,}068.1bn of
+assets.
+
+This paper makes three contributions. \emph{First}, it measures the
+confidence level a fixed buffer delivers. Given the
+calibration most favourable to it, the flat rule still delivers between 98.1\% and
+91.9\% confidence across the volatility distribution, and the dependence survives
+bootstrapped critical values rather than merely asymptotic ones.
+\emph{Second}, it transports the anti-procyclicality apparatus built for central
+counterparty margin \citep{mvv2014,mvv2016,mv2021} to a regime whose buffer is
+the scheme's own liquidity and not a price paid to a counterparty, so the cost
+axis is replaced by a conditional-coverage test that carries a standard error.
+\emph{Third}, it prices the resulting trade-off in the unit a trustee decides in:
+\pounds55.7bn of contingent liquidity, 5.2\% of universe assets, against
+\pounds0.3bn of permanent capital.
+
+% --------------------------------------------------------------------- 2
+\section{The regulatory object and the nearest literature}
+
+\subsection{What the rule is}
+The UK regime has two layers and they add: the Pensions Regulator requires an
+operational buffer for routine calls plus a market stress buffer sized to a yield
+rise, states that the elements are ``cumulative'', and works an example at 100 and
+$250\bp$. Three features of the drafting bind what can be tested. The
+minimum ``can be drawn down on in periods of stress'', so exhausting the buffer
+is not a breach but the event the rule exists to make rare. It ``assumes you are
+able to replenish the buffer within five days'', fixing the horizon as a
+regulatory parameter rather than a modelling choice. And the Irish and Luxembourg
+measures, which bind the fund vehicles, take duration and convexity as inputs
+\citep{cbi2023,cssf2023}. Their motivation is documented: the CSSF records that
+EU-domiciled sterling LDI funds made roughly 40\% of total net gilt sales by LDI
+firms during the episode, concentrated among funds whose buffer was below
+$300\bp$.
+
+Floor and practice are not the same number. The minimum is $250\bp$. UK managers
+raised buffers from about $150$ to about $300\bp$ after October 2022, and schemes
+recapitalise at 300--400 \citep{tpr2024,tpr2025}. What binds is the industry's
+number, and neither number carries a stated confidence level, nor could either
+carry an estimable one at its own horizon. The largest five-day rise on record is
+the $174.0\bp$ above, so at $250$ the exhaustion count is zero and the conditional
+test is not identified. What follows tests what survives the calibration
+(constancy in basis points) at $\alpha=95$, where exhaustions are most numerous,
+with $\alpha=99$ reported alongside in Appendix~\ref{app:C}.
+
+\subsection{What the clearing literature supplies, and what it does not}
+The closest developed literature is not about pensions. Central counterparties
+face the same object, a requirement that must be large enough often enough and
+must not jump when jumping hurts, and there it is formalised.
+\citet{mvv2014} define the procyclicality of a margin model as ``the largest
+increase in margin over an $n$-day period'' for a fixed portfolio. Later work
+compares model families on cost against procyclicality \citep{mvv2016,mv2021}.
+EMIR requires a central counterparty to adopt at least one of three
+anti-procyclicality options, the first a buffer above the model requirement
+``which it allows to be temporarily exhausted'' \citep{emir2013}, which is
+structurally the UK pension architecture, arrived at independently. ESMA organises the assessment along three dimensions: stability,
+conservativeness and over-collateralisation \citep{esma2022}. The connection is
+not an analogy imposed from outside. The Bank of England's own staff paper
+proposes calibrating the baseline component of LDI resilience the way central
+counterparty margin models are calibrated, at ``the 99.8th percentile of a
+10-year look-back window of rolling five-day shocks'' \citep{boe2023}. The Bank
+has since made the procyclicality argument itself, of gilt repo haircuts and not
+of the buffer, arguing that a jump under stress bites hardest where the
+requirement sits near zero in calm times, with the LDI episode as its clearest
+case \citep{boe2025repo}.
+
+Three transfer unmodified: the $n$-day measure, whose $n=5$ is the regulator's
+replenishment window; the three-dimensional frame, which forbids reading two
+axes while a third moves; and the estimator, filtered historical simulation,
+which \citet{gm2015} assessed for margin models and which is used here unchanged.
+The cost axis does not transfer, and is replaced by a test of
+conditional coverage.
+
+% --------------------------------------------------------------------- 3
+\section{Data and the liability engine}
+
+\paragraph{Curves.} Nominal and real UK spot curves come from the Bank of
+England's daily published archive. Both are annualised and continuously
+compounded, a convention the workbooks omit and that was verified against the
+published forward curves. The working tenor is twenty-five years, because the thirty-year
+index-linked point begins only in January 2016, too short for a tail quantile,
+and the twenty-five-year point tracks it on the episode that matters
+(Appendix~\ref{app:B}).
+The ECB AAA euro area and G\"urkaynak--Sack--Wright US thirty-year curves
+\citep{gsw2007} supply external validity.
+
+Buffers are formed on expanding windows after a 1{,}250-observation burn-in
+and evaluated on non-overlapping five-day windows: 1{,}118 of them on the UK
+real curve, June 2004 to August 2026, and 870 to 1{,}781 on the other three. That
+grid splits the September 2022 move, so its largest window is $81.2\bp$ rather
+than $174.0$, and all five phases are run (Appendix~\ref{app:E}).
+
+\paragraph{Liabilities.} Converting a buffer in basis points into pounds needs
+the PV01 of the hedged liability. A three-cohort run-off engine (Appendix~\ref{app:A}) is calibrated to
+two anchors in the Purple Book 2025 \citep{ppf2025}: a $\pm0.1$ percentage point
+nominal-only shift worth \pounds9.1bn and a real-only shift worth \pounds1.7bn,
+against section 179 liabilities of \pounds854.2bn and assets of
+\pounds1{,}068.1bn. Those two alone imply a modified duration of 12.6434
+years and a liability PV01 of \pounds1.0800bn per basis point, corroborated
+(not confirmed; the objects differ) by the Pensions Regulator's independent
+estimate of LDI exposure duration at about thirteen years \citep{tpr2025}. The
+engine
+reproduces an independent published figure, a $+0.3$
+percentage point parallel shift, at $-3.690\%$ against the stated $-3.7\%$. Two
+limitations are left standing. With duration fixed, that
+validation constrains only convexity, and the engine is a reduced form calibrated
+to published outputs rather than a reimplementation of the statutory basis. The implied baseline hedge ratio, from
+the Purple Book's forced-hedge-ratio runs, is 93.49\% of section 179 liability
+PV01. Every source is public
+and free: three central bank curve archives and two Pension Protection Fund
+publications. The pipeline is deterministic under a fixed seed (42), so
+nothing here needs a licensed terminal.
+
+% --------------------------------------------------------------------- 4
+\section{Methodology}
+
+\subsection{State and rules}
+Let $y_t$ be the spot rate at the working tenor, $\Delta y_t$ its daily change in
+basis points, and $h=5$ business days the regulator's replenishment window. The
+state is a one-day-lagged exponentially weighted volatility and the forward
+$h$-day change:
+\begin{equation}
+s_t^2=(1-\lambda)\,\Delta y_t^{2}+\lambda\,s_{t-1}^{2},\qquad
+v_t=s_{t-1},\qquad
+f_t=y_{t+h}-y_t ,
+\label{eq:state}
+\end{equation}
+with $\lambda=0.97$. Lagging $v_t$ removes that day's move from the
+conditioning set. Every quantile is estimated on an expanding window of $h$-day
+windows that have \emph{closed} by the decision date, so that no buffer level
+embeds the outcome it is meant to cover:
+\begin{equation}
+B^{\mathrm{flat}}_t=Q_\alpha\!\left(\{f_j:\ j\le t-h\}\right),\qquad
+z_t=\frac{f_t}{v_t\sqrt{h}},\qquad
+B^{\mathrm{cond}}_t=Q_\alpha\!\left(\{z_j:\ j\le t-h\}\right) v_t\sqrt{h},
+\label{eq:rules}
+\end{equation}
+\begin{equation}
+B^{w}_t=(1-w)\,B^{\mathrm{flat}}_t+w\,B^{\mathrm{cond}}_t,\qquad w\in[0,1].
+\label{eq:family}
+\end{equation}
+$B^{\mathrm{flat}}$ is the regulator's object, one number revised only as the
+sample grows. $B^{\mathrm{cond}}$ rescales it each day by the current state. A
+breach, properly an \emph{exhaustion} since the regime permits
+drawdown, is the event $f_t>B_t$.
+
+\subsection{Holding the third dimension fixed}
+The mean of $B^{w}$ rises with $w$, so reading coverage against procyclicality
+along the family collapses a three-dimensional trade-off onto two axes and
+flatters the conditional end, part of whose gain is simply a larger buffer.
+ESMA's taxonomy names that third dimension, so it is held fixed: each rule is
+rescaled by a constant $c$ under one of two normalisations,
+\begin{equation}
+\underbrace{c:\ \overline{cB^{w}}=\overline{B^{\mathrm{flat}}}}_{\text{constant cost}}
+\qquad\text{or}\qquad
+\underbrace{c:\ \tfrac{1}{N}\textstyle\sum_t\mathbf{1}\{f_t>cB^{w}_t\}=1-\alpha}_{\text{constant delivered coverage}} .
+\label{eq:norm}
+\end{equation}
+The second is primary. A regulator sets a resilience standard, so the relevant
+counterfactual holds the delivered confidence level fixed and asks what
+conditioning costs, while the first holds capital fixed and asks what conditioning
+buys. Both are computed and the invariance checked. Each constant uses the whole
+sample, so it belongs to the comparison and not to the rule;
+Table~\ref{tab:appC} reports the rules unrescaled, where the flat rule still
+fails. Realised coverage is a step
+function of $c$, so ``exactly $1-\alpha$'' means the nearest attainable exhaustion
+count, and at constant cost the \emph{unconditional} exhaustion rate rises with
+$w$, 7.60\% to 8.95\%. Conditioning buys conditional accuracy, not fewer
+exhaustions.
+
+\subsection{Measuring coverage}
+The standard battery is computed: \citet{kupiec1995} for unconditional
+coverage, \citet{christoffersen1998} for independence and conditional coverage,
+\citet{em2004} for the dynamic quantile. None is adopted as the headline,
+for a reason that is itself a result. Christoffersen conditions on lagged
+breaches rather than on the state, and on the UK nominal curve it acquits the
+flat rule ($p=0.115$) while that rule exhausts on 1.23\% of calm-tercile days and
+13.02\% of volatile ones. It has no power against the failure mode at issue. The
+headline statistic is instead the slope of a logit of the exhaustion indicator on
+log volatility,
+\begin{equation}
+\Pr\!\left(f_t>B_t \mid v_t\right)=\Lambda\!\left(a+\beta\ln v_t\right),
+\qquad \beta=0 \iff \text{correct conditional coverage},
+\label{eq:logit}
+\end{equation}
+which is always defined, carries a standard error, and conditions on the
+economically relevant variable. That standard error is nevertheless wrong. Under a
+block-shuffle null preserving the persistence of both series, the nominal 5\%
+test rejects in 32\% of draws. Critical values are therefore
+bootstrapped under that null (Appendix~\ref{app:F}) and \emph{separately for each rule}, since the
+inflation depends on how clustered a rule's exhaustions are. The dynamic quantile
+test is not calibrated the same way and its $p$-values carry that caveat.
+
+\subsection{Measuring procyclicality}
+Procyclicality is measured on the published definition: for a requirement $B_t$
+over a fixed observation period,
+\begin{equation}
+\mathrm{pc}_n=\max_t\left(B_t-B_{t-n}\right),\qquad n\in\{1,5,30\},
+\label{eq:pc}
+\end{equation}
+reported alongside the peak-to-trough range and the stressed variant of
+\citet{mvv2014}. Here $n=5$ is the case the regime itself selects. One property must
+be flagged against the paper's own interest. The flat rule's
+$\mathrm{pc}_5$ is non-zero ($0.35\bp$) only because $B^{\mathrm{flat}}$ is
+re-estimated and drifts, whereas a statutory number has
+$\mathrm{pc}_n\equiv0$. The contrast below is understated by that much.
+
+% --------------------------------------------------------------------- 5
+\section{Results}
+
+\subsection{The confidence level a fixed buffer delivers}
+Figure~\ref{fig:main}A is the premise. Both rules exhaust on the same fraction of
+windows, the calibration most favourable to the flat rule, whose fitted exhaustion
+probability rises from 1.92\% at the tenth percentile of the volatility state to
+8.11\% at the ninetieth, a
+confidence level of 98.1\% when nothing is happening and 91.9\% when something
+is. The conditional rule is flat across the same range. What is delivered depends on the state of
+the market on the day it is called.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=0.94\textwidth]{fig01.pdf}
+\caption{\textbf{The premise and the frontier}, UK twenty-five-year real,
+1{,}118 non-overlapping five-day windows, June 2004 to August 2026, every rule
+rescaled to the same delivered unconditional coverage. \emph{A}: fitted logits
+with moving-block bootstrap bands, and quintile frequencies with exact
+Clopper--Pearson intervals, circles for the flat rule and squares for the
+conditional. The fitted extremes, 1.92\% and 8.11\%, are narrower
+than the raw bin extremes of 0.45\% and 12.95\%. \emph{B}: the family $B^{w}$
+traced from $w=0$ to $w=1$ in steps of $0.05$. The figure shows the shape and
+Table~\ref{tab:four} carries the inference.}
+\label{fig:main}
+\end{figure}
+
+\subsection{The coverage--procyclicality frontier}\label{sec:frontier}
+Figure~\ref{fig:main}B traces the family. Moving from $w=0$ to $w=1$ takes the
+logit slope from 1.664 to 0.146 and the largest five-day rise in the requirement
+from 0.35 to $55.20\bp$, at a mean buffer 2.1\% higher. The frontier is monotone
+in both axes up to one step at the granularity of an integer exhaustion count
+(Appendix~\ref{app:D}). There is therefore an interior choice,
+and one a supervisor can make without
+estimating anything, since naming a tolerable five-day increase in the requirement
+(the quantity the clearing frameworks already cap) reads $w$ off the
+horizontal axis. The state is a public curve, not a fund's own model. Under constant
+cost the traverse is 1.461 to 0.145 and 0.29 to $44.42\bp$, so the conclusion
+does not turn on the normalisation. At that normalisation a power rule
+$B\propto v^{\gamma}$ with $\gamma$ re-estimated out of sample is dominated by
+the family at $w=0.80$ on both axes at once (Appendix~\ref{app:K}).
+
+\subsection{Four markets, and what survives}\label{sec:markets}
+Table~\ref{tab:four} repeats the exercise on four curves. The flat rule's slope
+is positive everywhere (1.664, 2.306, 3.080, 2.213) and, as estimated, is
+rejected against block-bootstrapped critical values at every block length in all
+four. The euro area shows why that slope replaced a tercile ratio as the
+headline. Its ratio is 28 to 1, resting on a single exhaustion in the calm
+tercile. The conditional rule is not rejected in three markets and over-corrects
+in the fourth, the US slope turning to $-1.125$ with exhaustions clustered in
+calm states. The diagnosis holds there too, and what fails is the assumption that
+$w=1$ suits every market.
+
+Twenty-two of twenty-five robustness cells hold, across ten axes listed in
+Appendix~\ref{app:E}, the battery being run on the rules as estimated. The three
+that do not are named. In the calm sub-periods 2004--07 and 2015--21 the flat
+rule is not significant at all ($z=0.43$ and $0.62$), so the failure mode is dormant
+rather than absent, which is why the design survived to 2022. On the twenty-year
+nominal tenor the conditional rule over-corrects, as on US yields in
+Table~\ref{tab:four}. The diagnosis does not depend on the episode (excluding
+everything after September 2022 leaves $z=5.98$) but the cure does, its
+procyclicality falling from $57.2$ to $21.3\bp$ on that exclusion. Replacing the state
+variable outright, a short-memory estimator makes the conditional rule
+over-correct ($z=-3.21$ on 21-day realised volatility against $-0.02$ on 63-day),
+which converts into a design rule, namely that the estimator needs an effective number of
+scenarios \citep{meucci2012} of about forty (Appendix~\ref{app:G}).
+
+\begin{table}[tb]
+\centering
+\caption{\textbf{Conditional coverage and procyclicality at equal delivered
+coverage}, 95\% level. \emph{Read the daggers first: they mark the rules \textup{as
+estimated}, because the bootstrapped critical values were not recomputed for the
+rescaled rules whose statistics the columns report.} $\beta$ is the logit slope of
+equation~\eqref{eq:logit} on log volatility, $z$ in parentheses; $\dagger$ marks
+rejection against critical values bootstrapped under a block-shuffle null, 1.5 to
+4.0 rather than 1.96. Calm/str.\ are exhaustion counts in the outer terciles of
+the volatility state; $\mathrm{pc}_5$ is the largest five-day rise in the
+requirement, in basis points; $\Delta\bar B$ is the conditional rule's mean buffer
+relative to the flat rule's. Only the euro area pair is matched at an equal
+exhaustion count, so elsewhere $\Delta\bar B$ understates the capital cost by one
+exhaustion.}
+\label{tab:four}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lrcccccc r}
+\toprule
+& & \multicolumn{3}{c}{flat rule ($w=0$)} & \multicolumn{3}{c}{conditional rule ($w=1$)} & \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Series & $n$ & $\beta$ & calm/str. & $\mathrm{pc}_5$ & $\beta$ & calm/str. & $\mathrm{pc}_5$ & $\Delta\bar B$\\
+\midrule
+UK 25y real    & 1{,}118 & 1.664$^\dagger$ & 2 / 34  & 0.35 & 0.146            & 14 / 18 & 55.20 & $+2.1\%$\\
+               &         & (6.38)          &         &      & (0.44)           &         &       & \\
+UK 25y nominal & 1{,}222 & 2.306$^\dagger$ & 3 / 46  & 0.34 & 0.015            & 20 / 22 & 55.70 & $-1.7\%$\\
+               &         & (7.43)          &         &      & (0.04)           &         &       & \\
+EUR AAA 30y    & 870     & 3.080$^\dagger$ & 1 / 28  & 0.67 & 0.188            & 14 / 14 & 8.24  & $-8.3\%$\\
+               &         & (5.39)          &         &      & (0.41)           &         &       & \\
+US 30y         & 1{,}781 & 2.213$^\dagger$ & 12 / 51 & 1.06 & $-1.125^\dagger$ & 40 / 19 & 18.43 & $+4.0\%$\\
+               &         & (5.88)          &         &      & $(-2.74)$        &         &       & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% --------------------------------------------------------------------- 6
+\section{The cost to a scheme}\label{sec:cost}
+A buffer in basis points reaches the balance sheet through one identity. If the
+hedge is delivered with leverage, the collateral committed is the liability PV01
+times the resilience shown:
+\begin{equation}
+N=\mathrm{PV01}\times B\times\eta ,
+\label{eq:capital}
+\end{equation}
+$\eta$ the hedge ratio. The identity is linear in PV01, so a single scheme reads
+it off its own. At \pounds1.0800bn per basis point and the 93.49\% hedge
+ratio implied by the Purple Book's calculations, the Pensions Regulator's
+worked total of $350\bp$ commits \pounds353.4bn, or 33.1\% of assets and 41.4\% of
+liabilities. Dividing by the funding ratio restates it as the share of assets
+needed in collateral-eligible form (33.1\% at the March 2025 funding ratio of 125.0\%,
+41.4\% at 100\%, 51.7\% at 80\%) against the roughly 62.7\% the universe holds
+once the $-7.9\%$ cash position proxying its repo and swap leverage is netted off
+its 70.6\% in bonds. The requirement
+therefore does not bind in aggregate today, but not because it is demanding.
+Managers hold about $300\bp$ against a $250\bp$ minimum, and the LDI market has
+halved to about \pounds0.7tn with exposure duration down from twenty years to
+thirteen \citep{tpr2025}. The sector moved past the floor unprompted, so the floor
+is not what has been binding, and no confidence level has been measured for it or
+for the practice that overtook it. The arithmetic binds where one would expect it to,
+at full funding, for a scheme at the universe's mix with more than a third of that
+sleeve committed elsewhere, and at $400\bp$ with 80\% funding it reaches 59.1\%.
+
+The same identity prices the frontier. Restoring conditional coverage costs
+$0.307\bp$ of permanent mean buffer, \pounds0.31bn, and $55.20\bp$ of contingent
+liquidity held against the worst five-day top-up, \pounds55.7bn or 5.22\% of
+assets, a ratio of 180 to one. Because the state is a public curve, that top-up
+falls due on the same day across the universe, which a flat buffer never does.
+Conditioning is close to free in capital and expensive in the timing of
+liquidity, the resource the 2022 episode actually exhausted. The rule generates
+no turnover of its own. It resizes a reserve rather than a position, so its cost
+is the carry forgone when the top-up is pre-funded, \pounds5.6m a year for each
+basis point given up on \pounds55.7bn, and a forced sale of ineligible assets
+when it is not. That is the 2022 mechanism exactly,
+and the one the Bank's system-wide scenario reproduced, with funds running the buffer
+down and then being recapitalised rather than selling gilts \citep{boe2024swes}.
+A scheme unwilling to hold the liquidity pays instead by cutting the hedge.
+
+One further implementation point runs the other way. The prescribed calculation
+overstates resilience. Duration and convexity are required as inputs, which
+practice implements as a second-order expansion, and truncating drops a negative
+cubic term, so the computed loss is always too small. A portfolio behaving like a
+twenty-year zero told it withstands $300\bp$ withstands $272$, and its prescribed
+leverage cap of $2.38\times$ is truly $2.22\times$. The truncated quadratic is also
+maximised at $B=1/D$, at the top of the regulatory band at duration 25 and inside
+it at 30, beyond
+which it reports that a larger rise produces a smaller loss (Appendix~\ref{app:I}).
+
+% --------------------------------------------------------------------- 7
+\section{Limitations and conclusion}
+Five limitations bound what has been shown. The headline statistic survives a
+Bonferroni correction over the three primary hypotheses actually searched, and
+over twenty tests, but not over all forty-five run in the project, where the
+calibrated critical value is 6.57 against an observed 6.33 on the primary series,
+though it survives $K=45$ on the UK nominal and US curves and not on the euro
+area. The inventory, with the
+six falsified hypotheses, is in Appendix~\ref{app:J}, and no series is chosen for convenience.
+Second, a Kolmogorov--Smirnov test rejects normality of the rescaled block-shuffle
+null on three of four series, so critical values read from the normal far into the
+tail are approximate and mildly anti-conservative. Third, $\mathrm{pc}_5$ is a
+single realised maximum, and the bootstrap gives intervals for the five-day
+quantile (15\% to 25\% of the estimate at the 95th percentile, 143\% to 154\% at
+the 99.8th the Bank of England's staff proposal names) and none for
+$\mathrm{pc}_5$. Fourth, effective leverage is not observable, so the sterling
+figures assume the entire hedged PV01 is delivered with leverage and are upper
+bounds, and a vintage, 8.2\% shorter in duration than the previous edition
+(Appendix~\ref{app:L}). Fifth, the object tested is the 95th percentile of
+five-day changes, about $14\bp$, while the regime imposes 250 to 400, at which no
+exhaustion occurs and the test is not identified. What transfers is the
+calibration rather than the level (Appendix~\ref{app:C}).
+
+The conclusion is not that the buffer is set too low. It is that it is set
+without a stated confidence level, and therefore delivers one that moves with the
+market and is weakest exactly when it is tested. A buffer should be reported the way ESMA's
+anti-procyclicality guidelines already ask of margin models \citep{esma2018},
+with its delivered coverage measured by volatility state. A scheme that wants a genuine 95\% must
+accept five-day variation in its requirement; one that keeps the flat buffer
+should know it runs at 92\% when markets are stressed. Both are defensible. Only
+one is currently being chosen on purpose.
+
+\clearpage
+
+\renewcommand{\refname}{References}
+\begin{thebibliography}{99}
+\small
+\bibitem[Anderson and Sleath(2001)]{as2001}
+Anderson, N. and J. Sleath (2001). \href{https://www.bankofengland.co.uk/working-paper/2001/new-estimates-of-the-uk-real-and-nominal-yield-curves}{\emph{New estimates of the UK real and
+nominal yield curves}}. Bank of England Working Paper 126, 28 March 2001.
+
+\bibitem[Bank of England(2023)]{boe2023}
+Bank of England (2023). \href{https://www.bankofengland.co.uk/financial-policy-summary-and-record/2023/bank-staff-paper-ldi-minimum-resilience}{\emph{Bank staff paper: LDI minimum resilience --
+recommendation and explainer}}. 29 March 2023.
+
+\bibitem[Bank of England(2024)]{boe2024swes}
+Bank of England (2024). \href{https://www.bankofengland.co.uk/financial-stability/boe-system-wide-exploratory-scenario-exercise/boe-swes-exercise-final-report}{\emph{The Bank of England's system-wide exploratory
+scenario exercise: final report}}. 29 November 2024.
+
+\bibitem[Bank of England(2025)]{boe2025repo}
+Bank of England (2025). \href{https://www.bankofengland.co.uk/paper/2025/discussion-paper/enhancing-the-resilience-of-the-gilt-repo-market}{\emph{Enhancing the resilience of the gilt repo market}}.
+Discussion paper, 4 September 2025.
+
+\bibitem[Bank of England(2026a)]{fpc2026}
+Bank of England (2026a). \href{https://www.bankofengland.co.uk/financial-policy-committee-record/2026/april-2026}{\emph{Financial Policy Committee record}}, meeting of
+27 March 2026, published 1 April 2026.
+
+\bibitem[Bank of England(2026b)]{fpc2026jul}
+Bank of England (2026b). \href{https://www.bankofengland.co.uk/financial-policy-committee-record/2026/july-2026}{\emph{Financial Policy Committee record}}, meeting of
+26 June 2026, published 7 July 2026.
+
+\bibitem[Central Bank of Ireland(2023)]{cbi2023}
+Central Bank of Ireland (2023). \href{https://www.centralbank.ie/publication/consultation-papers/cp157---macroprudential-measures-for-gbp-liability-driven-investment-funds}{\emph{Macroprudential measures for GBP
+liability driven investment funds}}. Consultation Paper 157, November 2023.
+
+\bibitem[Central Bank of Ireland(2024)]{cbi2024}
+Central Bank of Ireland (2024). \href{https://www.centralbank.ie/docs/default-source/publications/consultation-papers/cp157/macroprudential-framework-for-irish-authorised-gbp-ldi-funds.pdf}{\emph{The Central Bank's macroprudential policy
+framework for Irish-authorised GBP-denominated LDI funds}}. April 2024.
+
+\bibitem[Christoffersen(1998)]{christoffersen1998}
+Christoffersen, P.~F. (1998).
+\href{https://doi.org/10.2307/2527341}{Evaluating interval forecasts}.
+\emph{International Economic Review} 39(4), 841--862.
+
+\bibitem[CSSF(2024)]{cssf2023}
+Commission de Surveillance du Secteur Financier (2024). \href{https://www.cssf.lu/en/Document/macroprudential-measures-for-gbp-liability-driven-investment-funds/}{\emph{Macroprudential
+measures for GBP Liability Driven Investment Funds: CSSF policy framework for
+GBP LDI funds managed by Luxembourg AIFMs}}.
+
+\bibitem[Engle and Manganelli(2004)]{em2004}
+Engle, R.~F. and S. Manganelli (2004).
+\href{https://doi.org/10.1198/073500104000000370}{CAViaR: conditional
+autoregressive value at risk by regression quantiles}. \emph{Journal of Business
+and Economic Statistics} 22(4), 367--381.
+
+\bibitem[EIOPA(2025)]{eiopa2025}
+European Insurance and Occupational Pensions Authority (2025). \href{https://www.eiopa.europa.eu/document/download/647c2beb-2337-4e87-bb1f-8a680deca58d_en?filename=Report+-+IORP+Stress+Test+2025.pdf}{\emph{2025 IORP
+Stress Test Report}}. EIOPA-BoS-25/614, 17 December 2025.
+
+\bibitem[ESMA(2018)]{esma2018}
+European Securities and Markets Authority (2018). \href{https://www.esma.europa.eu/sites/default/files/library/esma70-151-1293_final_report_on_guidelines_on_ccp_apc_margin_measures.pdf}{\emph{Final report:
+guidelines on EMIR anti-procyclicality margin measures for central
+counterparties}}. ESMA70-151-1293, 28 May 2018.
+
+\bibitem[ESMA(2022)]{esma2022}
+European Securities and Markets Authority (2022). \href{https://www.esma.europa.eu/sites/default/files/esma91-372-1975_consultation_paper_on_review_of_emir_rts_on_apc_margin_measures.pdf}{\emph{Consultation paper:
+review of RTS No 153/2013 with respect to procyclicality of margin}}.
+ESMA91-372-1975, 27 January 2022.
+
+\bibitem[ESMA(2024)]{esma2024adv}
+European Securities and Markets Authority (2024). \href{https://www.esma.europa.eu/sites/default/files/2024-04/ESMA50-43599798-9491_Advice_under_article_25_AIFMD_CBI_measure.pdf}{\emph{Advice on proposed
+measures by the Central Bank of Ireland and by the Commission de Surveillance du
+Secteur Financier under Article 25 of Directive 2011/61/EU}}.
+ESMA50-43599798-9491 and \href{https://www.esma.europa.eu/sites/default/files/2024-04/ESMA50-43599798-9492_Advice_under_article_25_AIFMD_CSSF_measure.pdf}{-9492}, 26 April 2024.
+
+\bibitem[European Union(2013)]{emir2013}
+European Union (2013).
+\href{https://op.europa.eu/en/publication-detail/-/publication/35cc041d-7f20-11e2-9294-01aa75ed71a1/language-en}{Commission
+Delegated Regulation (EU) No 153/2013 of 19 December 2012 supplementing
+Regulation (EU) No 648/2012 with regard to regulatory technical standards on
+requirements for central counterparties}. \emph{Official Journal of the European
+Union} L 52, 23.2.2013, 41--74.
+
+\bibitem[Financial Conduct Authority(2023)]{fca2023}
+Financial Conduct Authority (2023). \href{https://www.fca.org.uk/publications/multi-firm-reviews/further-guidance-enhancing-resilience-liability-driven-investment}{\emph{Further guidance on enhancing
+resilience in liability driven investment}}. 24 April 2023.
+
+\bibitem[Gürkaynak et al.(2007)]{gsw2007}
+Gürkaynak, R.~S., B. Sack and J.~H. Wright (2007).
+\href{https://www.federalreserve.gov/pubs/feds/2006/200628/200628pap.pdf}{The
+U.S. Treasury yield curve: 1961 to the present}. \emph{Journal of Monetary
+Economics} 54(8), 2291--2304.
+
+\bibitem[Gurrola-Pérez and Murphy(2015)]{gm2015}
+Gurrola-Pérez, P. and D. Murphy (2015). \href{https://www.bankofengland.co.uk/working-paper/2015/filtered-historical-simulation-value-at-risk-models-and-their-competitors}{\emph{Filtered historical simulation
+Value-at-Risk models and their competitors}}. Bank of England Working Paper 525,
+March 2015.
+
+\bibitem[Kupiec(1995)]{kupiec1995}
+Kupiec, P. (1995). \href{https://fraser.stlouisfed.org/title/finance-economics-discussion-series-1491/techniques-verifying-accuracy-risk-measurement-models-717921}{\emph{Techniques for verifying the accuracy of risk
+measurement models}}. Finance and Economics Discussion Series 95-24, Federal
+Reserve Board.
+
+\bibitem[Meucci(2012)]{meucci2012}
+Meucci, A. (2012).
+\href{https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1971808}{Effective
+number of scenarios in fully flexible probabilities}. \emph{GARP Risk
+Professional}, February, 32--35. SSRN 1971808.
+
+\bibitem[Murphy et al.(2014)]{mvv2014}
+Murphy, D., M. Vasios and N. Vause (2014). \href{https://www.bankofengland.co.uk/financial-stability-paper/2014/an-investigation-into-the-procyclicality-of-risk-based-initial-margin-models}{\emph{An investigation into the
+procyclicality of risk-based initial margin models}}. Bank of England Financial
+Stability Paper 29, May 2014.
+
+\bibitem[Murphy et al.(2016)]{mvv2016}
+Murphy, D., M. Vasios and N. Vause (2016). \href{https://www.bankofengland.co.uk/working-paper/2016/a-comparative-analysis-of-tools-to-limit-the-procyclicality-of-initial-margin-requirements}{\emph{A comparative analysis of tools
+to limit the procyclicality of initial margin requirements}}. Bank of England
+Staff Working Paper 597, April 2016.
+
+\bibitem[Murphy and Vause(2021)]{mv2021}
+Murphy, D. and N. Vause (2021). \href{https://www.bankofengland.co.uk/working-paper/2021/a-cba-of-apc-analysing-approaches-to-procyclicality-reduction-in-ccp-initial-margin-models}{\emph{A CBA of APC: analysing approaches to
+procyclicality reduction in CCP initial margin models}}. Bank of England Staff
+Working Paper 950, November 2021.
+
+\bibitem[Pension Protection Fund(2024a)]{ppfs179}
+Pension Protection Fund (2024a). \href{https://www.ppf.co.uk/trustees-advisers/valuation-guidance}{\emph{Section 179 valuation: assumptions
+guidance A11 and methodology guidance G10}}.
+
+\bibitem[Pension Protection Fund(2024b)]{ppf2024}
+Pension Protection Fund (2024b). \href{https://www.ppf.co.uk/-/media/PPF-Website/Public/Purple-Book-Data-2024/PPF-The-Purple-Book-2024.pdf}{\emph{The Purple Book 2024: DB pensions universe
+risk profile}}. Data as at 31 March 2024.
+
+\bibitem[Pension Protection Fund(2025)]{ppf2025}
+Pension Protection Fund (2025). \href{https://www.ppf.co.uk/-/media/PPF-Website/Public/Purple-Book-Data-2025/Pension-Protection-Fund-Purple-Book-2025-accessible.pdf}{\emph{The Purple Book 2025: DB pensions universe
+risk profile}}. Data as at 31 March 2025.
+
+\bibitem[Pension Protection Fund(2026)]{ppf7800}
+Pension Protection Fund (2026). \href{https://www.ppf.co.uk/ppf-7800-index}{\emph{The PPF 7800 index}}. Monthly series of the
+aggregate section 179 funding position of the defined benefit universe, 245
+months from March 2006; release of 12 August 2026.
+
+\bibitem[The Pensions Regulator(2023)]{tpr2023}
+The Pensions Regulator (2023). \href{https://www.thepensionsregulator.gov.uk/en/document-library/scheme-management-detailed-guidance/funding-and-investment-detailed-guidance/liability-driven-investment}{\emph{Using leveraged liability-driven
+investment}}. 24 April 2023.
+
+\bibitem[The Pensions Regulator(2024)]{tpr2024}
+The Pensions Regulator (2024). \href{https://www.thepensionsregulator.gov.uk/media/b05loptm/tpr-letter-to-fpc-25january2024.pdf}{\emph{TPR's response to the Financial Policy
+Committee's recommendations on liability-driven investment}}. Letter to the
+Governor of the Bank of England, 25 January 2024.
+
+\bibitem[The Pensions Regulator(2025)]{tpr2025}
+The Pensions Regulator (2025). \href{https://www.thepensionsregulator.gov.uk/en/document-library/research-and-analysis/market-oversight-how-well-pension-schemes-are-prepared-for-ldi-risk}{\emph{Market oversight: how well pension schemes
+are prepared for LDI risk and what trustees need to know}}. 18 September 2025.
+\end{thebibliography}
+
+\clearpage
+\appendix
+\renewcommand{\thetable}{\Alph{section}.\arabic{table}}
+\renewcommand{\thefigure}{\Alph{section}.\arabic{figure}}
+\setcounter{table}{0}\setcounter{figure}{0}
+\numberwithin{table}{section}
+\numberwithin{figure}{section}
+
+\section{The liability engine}\label{app:A}
+\setcounter{table}{0}
+The buffer is set in basis points; every statement in pounds needs the PV01 of
+the hedged liability. No cash-flow profile for the UK universe is published, so
+one is constructed here and then disciplined against published output.
+
+\paragraph{Construction.} Three cohorts, pensioners, deferreds and actives,
+carry present-value weights imposed at 59, 31 and 10\% from Purple Book Figure
+4.15, with section 179 discount margins of $+40$\,bp on pensioners and zero on
+deferreds from the same source, and a Weibull run-off kernel applied after a deferment
+period. Cash flows are discounted on the Bank of England nominal and real curves
+at 31 March 2025, continuously compounded. This is not a demographic model:
+mortality is not modelled and the kernel is a shape device whose parameters are
+either calibrated or scanned, never asserted.
+
+\paragraph{Calibration: two parameters, two targets.} The free parameters are
+the kernel decay $\lambda$ and the effective inflation linkage $\pi$. The
+targets are the two numbers of Purple Book Figure 5.10: a $\pm0.1$ percentage
+point nominal-only shift worth $\mp\pounds9.1$bn and a real-only shift worth
+$\mp\pounds1.7$bn. The engine returns a present value of $\pounds854.20$bn
+against a target of $854.2$, $\pounds9.100$bn and $\pounds1.700$bn against 9.1
+and 1.7, a modified duration of 12.6434 years and a real share of PV01 of
+15.74\%. The last two are implied by the targets, not fitted to them:
+$10.8/854.2/0.001 = 12.643$ and $1.7/10.8 = 15.74\%$, free of any assumption
+about the value split.
+
+Both anchors are a vintage rather than a constant; Appendix~\ref{app:L}
+re-reads them on the previous edition and reports how far they move.
+
+The Pensions Regulator puts the duration of LDI exposure at about thirteen years
+at 31 March 2025, down from about twenty at the end of 2021 \citep{tpr2025}. The
+proximity to 12.6434 is corroborative and not confirmatory, and the distinction
+matters: that figure is the duration of the \emph{exposure} held in LDI mandates,
+a hedging instrument covering part of the universe, while $D_{\mathrm{mod}}$ here
+is the modified duration of the whole section 179 \emph{liability}. They coincide
+only to the extent that hedges are sized on the liability they hedge. Nothing in
+the calibration uses the Regulator's number.
+
+\paragraph{Independent validation, and its measured weakness.} Purple Book
+Figure 5.9 reports the effect of a $+0.3$ percentage point parallel shift as
+$-3.7\%$; the engine returns $-3.690\%$, inside the rounding band. That
+validation was not used in the fit, but its discriminating power is nil.
+With duration pinned by Figure 5.10 the test constrains only convexity, and
+every profile with convexity in $[160, 318]$ passes, as does a single
+zero-coupon bond at 12.64 years, whose convexity of 159.9 sits just under it. It confirms that
+Figures 5.9 and 5.10 are mutually consistent and that the chord $3.7/0.3=12.33$
+is a convexity artefact rather than a duration estimate. It does not identify
+the profile, and is reported as such.
+
+\paragraph{By-products that were not imposed.} The calibrated $\lambda$ implies
+a mean residual life after payments begin of 15.26 years, an average pensioner
+of about 72; the effective linkage is $\pi = 8.98\%$ of cash flow, 13.5\% of
+present value; cohort durations are 6.80, 19.80 and 24.91 years. The low linkage
+is corroborated qualitatively by Purple Book Figures 3.13 and 3.14 (the modal
+pre-1997 increase types are a fixed 3\% per annum, which carries no real-rate
+exposure, and RPI capped at 5\%, which carries partial exposure) and
+mechanically by the section 179 basis, Appendix~\ref{app:H}.
+
+\paragraph{What is not identified.} Key-rate durations are not. Across 75
+scanned profiles, 54 are admissible: they hit both Figure 5.10 targets, pass
+Figure 5.9 and imply a plausible residual life. The base-case key-rate
+durations at 2, 5, 10, 15, 20, 25, 30 and 40 years are 0.325, 0.941, 1.653,
+2.747, 2.926, 2.389, 1.459 and 0.205, summing to 12.6434 by construction, but
+the admissible band on each is wide. Only one invariant survives the scan and it
+is the one used: between 47.8\% and 63.0\% of duration sits beyond twenty years.
+The engine is therefore a reduced form calibrated to published outputs, not a
+reimplementation of the section 179 assumptions guidance, which requires index
+series outside the public perimeter. Present value beyond forty years is at most
+0.71\% across the admissible set, which is why the extrapolation rule past the
+published curve is immaterial, being a property of the kernel family and not a fact
+about the universe.
+
+\paragraph{The hedge ratio.} Purple Book Figure 5.12 reports asset values under
+forced hedge ratios of 110, 100, 90, 80 and 70\%. The relationship is linear to
+within $\pounds0.030$bn at $-\pounds30.75$bn of assets per 10 percentage points,
+which implies a baseline hedge ratio of 93.49\% of section 179 liability PV01.
+The Pension Protection Fund's own caveats travel with it: hedging in practice is
+run against technical provisions or buy-out rather than section 179; ``hedging
+assets'' there means annuities, negative cash and all bonds except
+sub-investment-grade corporates and private debt; and cash is not split between
+physical holdings and the negative-cash offset for unfunded LDI.
+
+\paragraph{What the identity gives one scheme.} Section~\ref{sec:cost} works the
+arithmetic of equation~\eqref{eq:capital} at the universe's numbers. Table~\ref{tab:appA} runs
+the same identity across the buffer levels the regime uses and the funding ratios
+a scheme might be at, so that a trustee reads the requirement against his own
+balance sheet rather than the sector's. Nothing is estimated here: the table is
+$\mathrm{PV01}\times B\times\eta$ divided by assets, and the four cells the body
+states are reproduced in it.
+
+\input{tables/appA_collateral}
+
+\section{Data}\label{app:B}
+\setcounter{table}{0}
+\input{tables/appB_panels}
+\paragraph{Panels.} Table~\ref{tab:appB} lists them. The two gilt curves are
+estimated by the spline method of \citet{as2001} and carry the working tenor;
+the euro area and US curves supply external validity and enter only in
+Table~\ref{tab:four} and Appendix~\ref{app:D}; the two Pension Protection Fund
+sources turn basis points into pounds. Nine panels were built and seven are used.
+
+\paragraph{Compounding, verified against the forward curves.} The workbooks do not
+state a compounding convention, though the Bank's statistics page does. The
+verification was run before the page was consulted and the two agree, which is a
+stronger position than either alone. The published instantaneous forward curve for
+31 March 2025 was integrated with a cubic spline over the combined short and
+long grids and compared with the published spot curve at 2, 5, 10, 15, 20, 25,
+30 and 40 years, after removing the single constant artefact from the
+unobserved $[0,0.5]$ segment. The residual root mean square error is
+$0.024\bp$ under continuous compounding against $0.235\bp$, systematically
+signed, under annual compounding. Continuous compounding is used throughout and
+a parallel shift is expressed in basis points of that curve.
+
+\paragraph{Working tenor.} The thirty-year index-linked point exists only from
+4 January 2016 (2{,}681 observations) in both the real and the nominal archive,
+which cannot support a tail quantile; the twenty-five-year real point runs from
+29 January 1998 (6{,}849) and the nominal from 30 April 1992 (7{,}366). The
+substitution is validated on the episode that matters: the largest five-day move
+is $174.0\bp$ at twenty-five years against $173.5\bp$ at thirty, on the same day,
+27 September 2022.
+
+\paragraph{The two aggregates are the same universe.} Tested for inconsistency
+and found consistent: at March 2025 the PPF 7800 index reports assets of
+$\pounds1{,}068.1$bn, section 179 liabilities of $\pounds854.2$bn and a funding
+ratio of 125.0\%, identical to the Purple Book cross-section at 31 March 2025.
+The monthly index can therefore extend the cross-section without a level
+adjustment.
+
+\paragraph{Revisions, and which series can be pinned to a vintage.} None of
+the four curves is a frozen historical record, and they differ in how much that
+matters. The Bank of England revised its \emph{real} yield estimates in 2017
+(2017 data in July, 2015 and 2016 that October), moving the fitting procedure
+from nominal to real index-linked gilt prices for recent data. The primary series here is the real curve from 2004, so the sample
+spans that change, and a convention switch in the fitting of levels is not
+guaranteed to leave the distribution of five-day changes untouched. Two
+things limit the concern without disposing of it: the revision is a reparameterisation
+of the same instruments, not a change of instrument, and the failure the paper
+measures is present in every sub-period tested on both sides of 2015
+(Appendix~\ref{app:E}). The Gürkaynak--Sack--Wright file is weaker still on this
+axis and says so on its own first line: it is a staff research product, not an
+official statistical release, and is subject to revision or methodological change
+without notice. The Purple Book and the PPF 7800 sit at the other end (the
+7800 is an official statistic under the UK Statistics Authority Code), but the
+7800 is restated retrospectively each December when the new Purple Book lands,
+which is the source of the eight duplicated months in its history. Every panel
+here is therefore reported as read on 12 August 2026, and a replication at a
+later date should expect small differences in levels and none in the sign of the
+result.
+
+\paragraph{Known limitations of the source data.} About half the section 179
+valuations underlying the Purple Book predate September 2022; the asset
+proportions do not, coming from schemes' latest audited accounts. Effective
+leverage is not observable (the PPF states that its data do not always
+capture the extent of leveraged gilt holdings), and the only public proxy is
+the weighted-average cash and deposits allocation of $-7.9\%$ against bonds of
+70.6\%. Overlapping five-day changes are autocorrelated, so every bootstrap
+block below is at least the horizon.
+
+\paragraph{Traps that changed results.} Bank of England sheet names are not
+uniform across vintages (five layouts observed, including one with a double
+space), so sheets are matched on structure. The OIS and inflation workbooks
+store empty strings where the gilt files store nulls. The pre-2016 OIS files
+store the five-year point as a float that is not exactly 5.0, so the tenor grid
+must be rounded before concatenation. The PPF 7800 file contains 253 rows with
+eight duplicated months, which are annual Purple Book rebasings rather than
+errors; the later row is kept and 245 months remain. The twenty-five-year real
+point is not continuous at the start: it is absent from 18 February 1999 to 24
+May 2000 and for ten weeks in late 1998, which is why a 1{,}250-observation burn-in
+from January 1998 ends in June 2004 and not in 2003. And a \texttt{.pdf} extension does not
+make a PDF: most of the source documents here are zip archives of per-page
+images and text, on which \texttt{pdftotext} returns an empty string
+\emph{without} raising, which is how a first-pass parser produced an empty frame
+silently. The magic bytes are checked, never the
+extension.
+
+\section{The full backtest battery}\label{app:C}
+\setcounter{table}{0}
+Table~\ref{tab:appC} reports every test on every rule as estimated;
+Table~\ref{tab:appC2} the tercile coverage and the procyclicality measures;
+Table~\ref{tab:appbins} the quintile frequencies behind
+Figure~\ref{fig:main}A. The row that motivates the choice of headline statistic
+is the UK nominal flat rule at $\alpha=95$: Christoffersen's conditional
+coverage test returns $p=0.115$ and does not reject, while the same rule
+exhausts on 1.23\% of days in the calmest volatility tercile and 13.02\% in the
+most volatile and the logit slope is 2.141 with $z=7.44$. Christoffersen's test
+conditions on lagged exhaustions, which is a test of clustering at lag one, not
+of dependence on the state. On five-day non-overlapping data a rule can be
+badly state-dependent and still show little serial dependence in its hit
+sequence, which is exactly what happens here. The level of the quantile is not
+what drives the diagnosis. On the primary series the flat rule's slope is 1.461
+at $\alpha=95$ and 1.363 at $\alpha=99$, where its mean buffer is 62\% larger.
+
+\input{tables/appC_battery}
+\input{tables/appC_procyc}
+\input{tables/appC_bins}
+
+\section{The frontier under both normalisations}\label{app:D}
+\setcounter{table}{0}
+Table~\ref{tab:appD} gives the full $w$-grid under both normalisations of
+equation~\eqref{eq:norm}. Two properties matter for the argument, and both are checked below.
+
+\paragraph{Monotonicity.} A non-monotone frontier has no interior optimum and
+the framing of the paper would be wrong. It is monotone, weakly: under the
+constant-cost normalisation the logit slope never rises at any of the twenty
+steps in any of the four markets, though it is exactly flat at between one and
+four of them, the root-find landing on the same integer exhaustion count twice
+in a row. Under the primary normalisation it rises at between zero and three
+steps depending on the market (once on each UK curve, three times on the euro
+area, never on the US), and the largest rise anywhere is 0.055, against a
+traverse of about 1.5. On the primary series the single rise has amplitude
+0.0035, which is the granularity of an integer exhaustion count and not a
+feature of the trade-off. The five-day procyclicality measure is strictly
+increasing at all twenty steps in all four markets, without exception. The same
+granularity leaves $c$ pinned only up to the interval on which the count is
+constant, so the mean buffer of a rescaled rule is an interval and not a point.
+The capital cost of Section~\ref{sec:cost} is read at whichever end of that
+interval is least favourable to the conditional rule.
+
+\paragraph{Invariance.} Under both normalisations the slope falls from about
+1.5--1.7 to about 0.15 and the five-day measure rises from about 0.3 to
+44--55\,bp. What does \emph{not} survive the change is the level of the
+unconditional exhaustion rate: at constant cost it rises with $w$, from 7.60\%
+to 8.95\% on the primary series. A regulator whose only objective were fewer
+exhaustions on average would do better by raising a flat buffer than by
+conditioning it. Conditioning buys the right \emph{distribution} of exhaustions
+across states, and that is the only thing it buys.
+Figure~\ref{fig:appmarkets} shows both panels in each of the four markets.
+
+\begin{figure}[htbp] \centering \includegraphics[width=\textwidth]{figA1.pdf}
+\caption{\textbf{Four markets.} \emph{A}: fitted exhaustion probability of the
+flat rule against the volatility state, each series scaled by its own median.
+\emph{B}: the frontier in each market, constant delivered coverage, log
+horizontal scale, with the flat and conditional endpoints marked. The US curve
+crosses zero: at $w=1$ it exhausts more often in calm states than in stressed
+ones.} \label{fig:appmarkets} \end{figure} \input{tables/appD_frontier}
+
+\section{Robustness}\label{app:E}
+\setcounter{table}{0}
+Table~\ref{tab:appE} re-runs the pipeline under twenty-five specifications and
+Figure~\ref{fig:appE} reads it down the page.
+Twenty-two hold. The three that do not are the informative ones.
+
+The two calm sub-periods, 2004--07 and 2015--21, return $z=0.43$ and $z=0.62$
+for the flat rule. In a regime whose volatility does not move, a rule that does
+not condition on volatility is not detectably wrong. This is why a fixed buffer
+survived as a design for two decades, and why its failure mode is dormant rather
+than absent. The third exception is the twenty-year nominal tenor, where the
+conditional rule over-corrects; it is the same phenomenon as the US curve in
+Table~\ref{tab:four} and is treated the same way, as evidence that $w$ is a
+policy dial rather than a constant.
+
+Three further readings matter for implementation. Excluding
+September--November 2022 leaves the flat rule's $z$ at 6.10 and excluding
+everything after September 2022 leaves it at 5.98, so the diagnosis does not
+rest on the crisis; but the conditional rule's five-day measure falls from
+$57.2$ to $21.3\bp$ on the same exclusion, so the \emph{cost} of the cure does.
+Replacing the expanding window with a rolling ten-year window, the look-back
+the Bank of England's own staff proposal names, leaves $z=5.45$, so the
+version of the flat rule closest to the one actually contemplated fails too.
+And the choice of volatility estimator changes the cure but not the diagnosis:
+at 21-day realised volatility the conditional rule over-corrects to $z=-3.21$,
+at 63-day it does not ($z=-0.02$), and at $\lambda=0.94$ it holds. Read through
+Appendix~\ref{app:G}, those three estimators have effective sample sizes of 21,
+63 and 44, which converts the observation into a design rule.
+Figure~\ref{fig:appE} plots the two columns of Table~\ref{tab:appE} that carry
+the diagnosis and the cost of the cure.
+
+\input{tables/appE_robustness}
+
+\begin{figure}[htbp] \centering \includegraphics[width=\textwidth]{figE1.pdf}
+\caption{\textbf{Twenty-five specifications, read down the page.} The rows are
+those of Table~\ref{tab:appE}, in the same order, with the base specification
+squared. \emph{A}: the flat rule's $z$. The dashed line is the asymptotic 1.96,
+which Appendix~\ref{app:F} shows to be wrong here; the shaded band is the
+calibrated critical value of the base flat rule, 3.32 to 3.98 across the three
+block lengths. That band is indicative and not a test for the other rows: critical
+values are calibrated per rule, and they have not been recomputed for each
+variant. Open circles mark the two calm sub-periods in which the flat rule is not
+significant. \emph{B}: the conditional rule's $\mathrm{pc}_5$, the cost of the
+cure, which runs from 3.64 to 89.79\,bp against 57.22 at the base. The open
+circle is the twenty-year nominal tenor, the one variant on which the conditional
+rule over-corrects. The diagnosis is stable down column \emph{A} and the price of
+the remedy is not stable down column \emph{B}.}
+\label{fig:appE}
+\end{figure}
+
+\section{Bootstrap and calibrated critical values}\label{app:F}
+\setcounter{table}{0}
+\paragraph{The asymptotic standard error is wrong.} Both the exhaustion
+indicator and log volatility are persistent, so the textbook logit standard
+error is understated. Under a moving-block shuffle of the volatility series that
+preserves its persistence but destroys its alignment with the exhaustions, the
+nominal 5\% test rejects in 32\% of 200 draws. Critical values are therefore
+simulated, 500 draws, at block lengths of 21, 63 and 126 business days, and
+separately for each rule, because the inflation depends on how clustered a
+rule's exhaustions are, that is, on how badly specified it is.
+Table~\ref{tab:appF} reports them. The correction factor runs from 1.23 to 2.01.
+Applying the flat rule's critical value to the conditional rule would acquit the
+latter by mistake on the two series where it over-corrects, which is why they are
+computed per rule.
+
+\paragraph{Two placebos.} Conditioning the same logit on the \emph{level} of the
+yield rather than its volatility gives $\beta=-0.101$ with $z=-1.26$: the level
+does not predict exhaustion, which independently corroborates dropping the level
+channel. Conditioning on block-shuffled volatility gives a mean $z$ of $-0.24$,
+as it should.
+
+\paragraph{What is not estimable.} Table~\ref{tab:appF2} gives moving-block
+intervals on the unconditional five-day quantile itself. At the 95th percentile
+the interval is 15--25\% of the estimate. At the 99.8th (the percentile the
+Bank of England's staff proposal names for the baseline component) it is
+143--154\% of the estimate at every block length tried. A resilience standard
+cannot be calibrated to a percentile that a forty-year sample cannot locate to
+within a factor of two.
+
+\paragraph{Declared limitation.} The dynamic quantile test has not been
+calibrated the same way, and its $p$-values throughout should be read with the
+same suspicion as an uncalibrated logit. Table~\ref{tab:appJ2} shows a further
+one: a Kolmogorov--Smirnov test rejects normality of the rescaled null on three
+of four series, so reading critical values off the normal deep in the tail is an
+approximation, and on the primary series a mildly anti-conservative one.
+
+\input{tables/appF_critical}
+\input{tables/appF_bootci}
+
+\section{Effective number of scenarios}\label{app:G}
+\setcounter{table}{0}
+A conditional buffer conditions by weighting. \citet{meucci2012} measures the
+cost of weighting in the only currency that matters for a quantile, effective
+sample size:
+\begin{equation}
+\mathrm{ENS}(p)=\exp\!\left(-\sum_t p_t\ln p_t\right).
+\label{eq:ens}
+\end{equation}
+For exponential decay with parameter $\lambda$ this has a closed form,
+$H=-\ln(1-\lambda)-\lambda\ln(\lambda)/(1-\lambda)$, giving 43.9, 89.2 and
+270.5 effective scenarios at $\lambda=0.94$, $0.97$ and $0.99$. The decay
+parameter is therefore not only a smoothing choice: it has a sample-size
+reading, and it is reported here with its ENS attached.
+
+The measure earns its place in three ways. EMIR Article 28(1)(b), which places
+25\% of the weight on a stressed subset, has a measurable cost in effective
+sample whenever
+stress is rarer than the weight assigned to it: 3\% at a 15\% stress share,
+20\% at 5\%, 45\% at 1\%. Measured on the four series under the
+Murphy--Vasios--Vause stress definition, the realised ratios are 0.852, 0.768,
+0.971 and 0.960.
+Second, the rule of thumb that the standard error scales with
+$\sqrt{n/\mathrm{ENS}}$ is \emph{tested and rejected} for tail quantiles.
+Table~\ref{tab:appG} resamples the actual five-day changes and compares what the
+rule predicts with what comes back. ENS is used here as a diagnostic, never as a
+substitute for the bootstrap.
+
+\input{tables/appG_ens}
+
+Third, and this is what makes it operational, the estimator's ENS explains the
+one place where the conditional rule breaks. Replacing the EWMA scale with
+21-day realised volatility means an effective sample of 21 and the rule
+over-corrects ($z=-3.21$); at 63 days it does not; at $\lambda=0.94$, ENS 44, it
+does not. The design rule is that the volatility estimator must carry an
+effective sample of at least about forty. It is also the defence of the
+estimator: standardising by an EWMA scale and taking the quantile of the
+standardised changes on the full expanding window estimates the \emph{scale}
+with ENS 89 while the \emph{shape} keeps the whole sample. Reweighting raw
+historical changes by state similarity instead would buy conditioning by
+throwing away effective sample.
+
+\section{The section 179 basis is a regime switch}\label{app:H}
+\setcounter{table}{0}
+The liability's exposure to real rates is not a smooth function of the inflation
+cap. Three of the seven cells of the section 179 assumptions guidance
+\citep{ppfs179} discount at the \emph{maximum} of a real and a nominal branch, so a cell's factor
+exposure flips discontinuously when a nominal-to-real spread crosses the switch
+point.
+
+Table~\ref{tab:appH} measures how close each of the three is to its switch. The
+nominal branch binds on the great majority of days in all three, but never on all
+of them, and the gaps at 31 March 2025 are small enough that a move of the size
+seen in 2008--09 would flip any of them. The only unconditionally
+real cell is pre-2009 deferment with increases, and that single cell is where
+the universe's real PV01 comes from.
+
+\input{tables/appH_cells} That is the institutional explanation of
+the 15.74\% real share of Figure 5.10, obtained independently of the
+calibration.
+
+The implication for a hedge is uncomfortable, and the object has to be named
+precisely. The pensioner-increasing cell compares $C-1.8$ with $A+0.6$, so what
+crosses the switch is the fifteen-year nominal spot rate minus the \emph{mean} of
+the real spot curve between five and fifteen years, not the fifteen-year
+breakeven. At 31 March 2025 that spread is $390.49\bp$ against a true breakeven of
+$340.31\bp$, a difference of $50.17\bp$, so the $150.49\bp$ fall computed
+above is a fall in the spread; it is also a fall in the breakeven only if the
+slope of the real curve between five and fifteen years is unchanged. That
+qualification does real work here: over the $10{,}516$ days on
+which the real curve exists the difference has mean $13.0\bp$ and standard deviation
+$22.0\bp$, ranging from $-98.9$ to $+76.9$, so 31 March 2025 is an unusually
+steep day and not a level offset that can be carried around. A fall of
+that size in that spread flips the cell from nominal to real exposure
+discontinuously, and a fall of that size happened in 2008--09. A hedge sized on
+today's 15.74\% real share would be wrong on the day it flips, and the flip is
+driven by inflation expectations rather than by the rates being hedged. The
+mechanism carries two caveats. The Bank of England proxies are continuously compounded spot
+rates against par yields on baskets, so the identification of \emph{which} branch
+binds today is safe but the switch \emph{dates} are indicative; and the
+assumptions guidance in force applies to valuations from 1 May 2023, so
+applying it to 1985 is a counterfactual, run to establish the mechanism rather
+than to date it.
+
+\section{The prescribed calculation overstates resilience}\label{app:I}
+\setcounter{table}{0}
+The Irish and Luxembourg measures define the buffer as the yield rise a fund
+withstands before net asset value turns negative, and require portfolio duration
+and convexity as inputs. They do not literally mandate a truncated Taylor
+series; the second-order expansion is the natural reading of the inputs
+prescribed and is market practice, and the result below holds \emph{if} it is
+implemented that way, and that conditional is deliberate.
+
+For a rise in yields the truncated expansion $D B-\tfrac12 C B^2$ drops a
+negative cubic term, so it always understates the loss and always overstates the
+resilience and the sustainable leverage. Figure~\ref{fig:appI} shows it over the
+whole band and Table~\ref{tab:appI} quantifies it on
+zero-coupon exposures priced off the Bank of England nominal curve at 31 March
+2025. The error is one-signed by construction and grows with duration and with
+the size of the shock; at the $300\bp$ the Irish and Luxembourg frameworks codify
+\citep{cbi2024,cssf2023}, on which ESMA advised favourably under Article 25 of
+the AIFM Directive \citep{esma2024adv}, a portfolio behaving like a
+twenty-year zero is told it withstands 300 when it withstands 272.
+
+The pathology is worse than an error of magnitude. The quadratic is maximised at
+$B=D/C$, which for a zero-coupon exposure is $B=1/D$: $400\bp$ at duration 25 and
+$333\bp$ at duration 30, the first at the top of the $300$--$400\bp$ band the
+frameworks work in and the second inside it. Beyond that point the prescribed formula reports that a \emph{larger}
+rise produces a \emph{smaller} loss, the largest loss it can represent is 50\% of
+the portfolio whatever the shock, and the implied leverage cap is exactly
+$2.00\times$. Verified numerically, duration 25 at $400\bp$ returns 50.000\%
+and $2.000\times$.
+
+On the calibrated liability profile itself ($D=12.6434$, $C=233.2$) the relative
+error is $-0.06\%$ at $30\bp$ and $-6.5\%$ at $300\bp$. That is why the Purple
+Book's own $+0.3$ percentage point figure is reproduced either way, and why the
+same arithmetic is not innocuous at the shock sizes the LDI regime works with.
+LDI fund portfolios are considerably longer than liability duration. That the
+binding constraint is the timing of cash rather than the stock of assets is
+corroborated outside the United Kingdom, and outside this paper's data. The
+Financial Conduct Authority's parallel guidance to LDI managers
+\citep{fca2023} is framed in the same terms, and EIOPA's 2025 liquidity stress
+test of 156 institutions across 18 countries finds that all participants hold
+liquid assets sufficient to cover ninety days of negative cash flow while
+``some IORPs would not be able to settle margin calls with cash'' at a one-day
+horizon \citep{eiopa2025}. Solvency is not the constraint; settlement is.
+
+\input{tables/appI_secondorder}
+
+\begin{figure}[htbp] \centering \includegraphics[width=\textwidth]{figI1.pdf}
+\caption{\textbf{The prescribed calculation, over the whole regulatory band.}
+Zero-coupon exposures of maturity $T$, continuously compounded, the closed form
+behind Table~\ref{tab:appI}. \emph{A}: the exact loss $1-e^{-TB}$ in dark
+against the prescribed second order $TB-\tfrac12 T^2B^2$ in light. The light
+curves turn over at $B=1/D$, marked, beyond which a larger rise is reported to
+produce a smaller loss, and no shock can be represented as costing more than half
+the portfolio. \emph{B}: the same fact read the way a fund meets it, with the
+resilience the calculation reports on the horizontal axis and the resilience
+actually withstood on the vertical. The gap opens inside the $300$--$400\bp$
+band the frameworks work in and widens with duration; past the marked turning
+point the mapping is no longer monotone, which is why those segments are shown
+faint.}
+\label{fig:appI}
+\end{figure}
+
+
+\section{Hypotheses tested and multiple testing}\label{app:J}
+\setcounter{table}{0}
+Forty-five distinct hypotheses were tested across the project. Six were
+falsified and are listed here rather than dropped: that the Bank of England's
+$80\bp$ baseline component is reproducible from public data (nine defensible
+conventions span 39--122\,bp and none returns 80); that the level of the yield
+predicts exhaustion (correlations of 0.01--0.04, and the placebo of
+Appendix~\ref{app:F}); that buffer \emph{saving} is a coherent primary cost
+metric (its sign is not stable across markets); that the power rule dominates
+once $\gamma$ is estimated out of sample (Appendix~\ref{app:K}); that key-rate
+durations are identified by the public anchors (Appendix~\ref{app:A}); and that
+the $\sqrt{n/\mathrm{ENS}}$ rule transfers to tail quantiles
+(Appendix~\ref{app:G}).
+
+Table~\ref{tab:appJ} applies a Bonferroni correction to the calibrated critical
+values. The honest correction depends on which count the reader accepts: $K=3$
+is the number of distinct primary hypotheses actually searched over, since
+re-running one hypothesis under twenty-five robustness variants is not a search,
+while $K=45$ counts everything. \textbf{At $K=45$ the primary series does not
+survive} (6.33 against a corrected 6.57) although it survives $K=20$, and
+the UK nominal and US curves survive $K=45$ comfortably. The primary series is
+not changed to the one that would survive. Table~\ref{tab:appJ2} adds the
+distributional caveat on which those critical values rest.
+
+\input{tables/appJ_bonferroni}
+\input{tables/appJ_ks}
+
+\section{The power rule, as a counterexample on estimation risk}\label{app:K}
+\setcounter{table}{0}
+An earlier version of this work recommended a power rule, $B\propto v^{\gamma}$,
+on the strength of an in-sample exponent. It does not survive out-of-sample
+estimation, and the way it fails is worth a page because it is a general lesson
+about conditional risk rules rather than a fact about this one.
+
+Estimated on the full sample the one-sided exponent is 0.8520. Re-estimated on
+an expanding window it runs from 0.3694 at the start to 0.8519 at the end, with
+a mean of 0.6628 and a minimum of 0.2680: a rule calibrated with the full-sample
+value is using twenty-five years of future data to set today's buffer, and its
+apparent dominance is that look-ahead. Table~\ref{tab:appK} compares the rules
+at a matched mean buffer of 14.077\,bp with $\gamma$ estimated out of sample.
+The power rule wins the coverage axis, tercile ratio 2.875 against 3.125 and
+$\beta=0.606$ against $0.889$, and loses the procyclicality axis decisively, a
+worst five-day top-up of 45.76\,bp against 36.01\,bp. Neither rule dominates, so
+the power rule is a point strictly inside the frontier of Section~\ref{sec:frontier} and is not
+recommended. The shrinkage family is preferred not because it is more elegant
+but because its only free parameter is a policy weight that need not be
+estimated from data at all.
+
+\input{tables/appK_power}
+
+\section{The liability anchors move between Purple Book vintages}\label{app:L}
+\setcounter{table}{0}
+Every sterling figure in the paper descends from two numbers in Figure 5.10 of
+the Purple Book 2025 \citep{ppf2025}. If those two move between editions, so do
+$D_{\mathrm{mod}}$, the real share of PV01 and the cost figures. The comparison
+is recorded here because it works against the paper's own figures.
+
+\paragraph{Scope, and why it is two points.} The 2024 edition changed the
+roll-forward methodology and restated 2023 on the new basis, so a 2023 reading
+is not on the same footing and treating it as a third homogeneous observation
+would manufacture stability. Only 2024 \citep{ppf2024} and 2025 are compared, in Table~\ref{tab:appL}.
+Two observations give a difference and nothing more, so no trend is claimed.
+
+\input{tables/appL_vintage}
+
+\paragraph{Reading.} The anchors are not stable. $D_{\mathrm{mod}}$ falls 8.2\%
+in a year and the real share of PV01 falls 1.50 percentage points. Both moves
+are in the direction a year of rising real yields and a year of run-off would
+produce, and in the same direction as the Pensions Regulator's estimate of LDI
+exposure duration, which falls from about twenty years at the end of 2021 to
+about thirteen at 31 March 2025 \citep{tpr2025}. The anchors move because the
+liability itself has changed over the year, and not because the engine
+mismeasures it.
+
+Comparing the two editions separates what carries over from what has to be
+re-read each year. The pro-rating structure carries over: in both editions Figure 5.9 is linear in the shift, so its chord
+understates $D_{\mathrm{mod}}$ by a gap of the same sign and comparable size
+($13.33$ against $13.77$ in 2024, a shortfall of $3.2\%$, and $12.33$ against
+$12.64$ in 2025, a shortfall of $2.5\%$), which reproduces on a second vintage
+the finding that the two figures are consistent and that the chord is a
+convexity artefact rather than a duration estimate. The 2024 legs are not
+independent evidence of that: they are asymmetric by $0.1$ on figures printed to
+$0.1$, and the asymmetry runs the wrong way for positive convexity, so it is
+read as rounding and nothing is inferred from it. The qualitative conclusion of
+Section~\ref{sec:cost} survives: on the 2024 anchors the Pensions Regulator's
+worked total of $350\bp$ commits \pounds427.0bn, $36.6\%$ of that year's assets,
+against $33.1\%$ on the 2025 anchors, so it fails to bind in aggregate on both.
+The percentages themselves do not carry over. Every sterling and percentage
+figure in this paper is stated as at 31 March 2025 and must be read with that
+date attached; on a different vintage the identity still holds while the
+numbers change.
+
+
+\end{document}

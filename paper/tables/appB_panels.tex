@@ -1,0 +1,30 @@
+\begin{table}[htbp]
+\centering
+\caption{\textbf{The panels, and what each one carries.} Every series was read on
+12 August 2026 and every source is public and free. Rows are daily unless marked
+otherwise. The last two were reconstructed and are reported rather than dropped,
+so that the record shows which Bank of England curves were available and passed
+over. The implied inflation curve is nominal minus real by construction, so it
+carries no information the two curves above it do not already carry. The
+commercial bank liability curve would have been the natural funding-curve
+alternative to the gilt curve, and it was discontinued with LIBOR at the end of
+2021, which puts its last observation before the episode.}
+\label{tab:appB}
+\footnotesize
+\begin{tabular}{llrll}
+\toprule
+Panel & Source & Rows & Period & Use in the paper \\
+\midrule
+Real gilt curve      & Bank of England GLC  & 10{,}516 & 1985--2026 & primary series, 25y point \\
+Nominal gilt curve   & Bank of England GLC  & 12{,}034 & 1979--2026 & second UK series, liabilities \\
+Euro area AAA        & ECB Data Portal      & 5{,}607  & 2004--2026 & external validity, 30y \\
+US Treasury          & Federal Reserve GSW  & 16{,}998 & 1961--2026 & external validity, 30y \\
+OIS curve            & Bank of England      & 4{,}448  & 2009--2026 & cross-check R9, 25y from 2016 \\
+DB universe          & PPF Purple Book 2025 & --       & 31 Mar 2025 & liability anchors, hedge ratio \\
+Funding position     & PPF 7800 index       & 245 mo.  & 2006--2026 & the 2022 episode in pounds \\
+\addlinespace
+Implied inflation    & Bank of England GLC  & 10{,}516 & 1985--2026 & not used, nominal minus real \\
+Bank liability curve & Bank of England BLC  & 7{,}865  & 1990--2021 & not used, ends before 2022 \\
+\bottomrule
+\end{tabular}
+\end{table}

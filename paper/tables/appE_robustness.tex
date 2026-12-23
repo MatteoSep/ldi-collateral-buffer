@@ -1,0 +1,47 @@
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Robustness, twenty-five specifications.} Each row re-runs the
+whole pipeline under one change and reports the logit slope, its $z$ and the
+five-day procyclicality measure for the flat and the conditional rule.
+``holds'' means the flat rule still fails conditional coverage and the
+conditional rule still passes. The three exceptions are informative and are
+discussed in Section~\ref{sec:markets}: two are calm sub-periods in which the flat rule is not
+significant, and one is a tenor on which the conditional rule over-corrects.
+Variant labels are the project's own identifiers and are not consecutive.}
+\label{tab:appE}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrrrrrl}
+\toprule
+& & \multicolumn{3}{c}{flat rule} & \multicolumn{3}{c}{conditional rule} & \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Variant & $n$ & $\beta$ & $z$ & $\mathrm{pc}_5$ & $\beta$ & $z$ & $\mathrm{pc}_5$ & Verdict\\
+\midrule
+BASE  UK 25y real, h$=$5, lam$=$0.97, expanding & 1{,}118 & 1.461 & 6.33 & 0.29 & 0.248 & 0.73 & 57.22 & holds \\
+R1  horizon h$=$3 & 1{,}865 & 1.340 & 7.55 & 0.21 & $-$0.103 & $-$0.37 & 46.55 & holds \\
+R1  horizon h$=$10 & 558 & 1.919 & 6.02 & 0.50 & 0.446 & 1.16 & 76.00 & holds \\
+R2  lambda$=$0.94 (ENS 44) & 1{,}118 & 1.451 & 6.27 & 0.29 & $-$0.003 & $-$0.01 & 89.79 & holds \\
+R2  lambda$=$0.99 (ENS 270) & 1{,}118 & 1.403 & 5.87 & 0.29 & 0.030 & 0.08 & 29.42 & holds \\
+R3  UK 20y real & 1{,}587 & 1.511 & 7.63 & 0.26 & $-$0.380 & $-$1.13 & 53.68 & holds \\
+R3  UK 20y nominal & 1{,}809 & 1.916 & 6.14 & 0.75 & $-$0.832 & $-$2.41 & 42.01 & cond rejected \\
+R3  UK 25y nominal & 1{,}222 & 2.141 & 7.44 & 0.30 & 0.084 & 0.25 & 53.77 & holds \\
+R4  sub-period 2004-2007 & 179 & 1.221 & 0.43 & 0.14 & $-$1.828 & $-$0.61 & 3.64 & flat n.s. \\
+R4  sub-period 2008-2014 & 354 & 1.219 & 2.39 & 0.29 & $-$0.319 & $-$0.50 & 9.95 & holds \\
+R4  sub-period 2015-2021 & 355 & 0.528 & 0.62 & 0.09 & $-$0.356 & $-$0.33 & 21.33 & flat n.s. \\
+R4  sub-period 2022-2026 & 232 & 1.173 & 3.33 & 0.14 & $-$0.475 & $-$0.69 & 57.22 & holds \\
+R5  phase 0/5 & 1{,}118 & 1.461 & 6.33 & 0.29 & 0.248 & 0.73 & 57.22 & holds \\
+R5  phase 1/5 & 1{,}118 & 1.371 & 6.19 & 0.29 & $-$0.072 & $-$0.21 & 57.22 & holds \\
+R5  phase 2/5 & 1{,}118 & 1.529 & 6.77 & 0.29 & $-$0.036 & $-$0.10 & 57.22 & holds \\
+R5  phase 3/5 & 1{,}118 & 1.602 & 6.92 & 0.29 & $-$0.248 & $-$0.65 & 57.22 & holds \\
+R5  phase 4/5 & 1{,}117 & 1.645 & 7.02 & 0.29 & $-$0.043 & $-$0.11 & 57.22 & holds \\
+R6  drop Sep-Nov 2022 & 1{,}105 & 1.722 & 6.10 & 0.38 & 0.223 & 0.57 & 37.74 & holds \\
+R6  drop everything from Sep 2022 & 920 & 2.140 & 5.98 & 0.29 & 0.569 & 1.21 & 21.33 & holds \\
+R7  burn-in 750 & 1{,}218 & 1.428 & 6.37 & 0.34 & 0.275 & 0.82 & 57.22 & holds \\
+R7  burn-in 2{,}500 & 868 & 1.391 & 5.54 & 0.18 & 0.193 & 0.51 & 57.22 & holds \\
+R11 rolling 10y window & 864 & 1.405 & 5.45 & 0.49 & $-$0.078 & $-$0.21 & 58.12 & holds \\
+R11 rolling 5y window & 1{,}116 & 1.344 & 5.51 & 1.46 & $-$0.004 & $-$0.01 & 59.11 & holds \\
+R12 expanding terciles & 1{,}118 & 1.461 & 6.33 & 0.29 & 0.248 & 0.73 & 57.22 & holds \\
+R9  OIS 25y, burn 500 & 434 & 1.437 & 3.41 & 0.78 & $-$1.077 & $-$1.63 & 37.80 & holds \\
+\bottomrule
+\end{tabular}
+\end{table}

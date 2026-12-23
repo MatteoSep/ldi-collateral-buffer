@@ -1,0 +1,44 @@
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Tercile coverage and the procyclicality measures of
+\citet{mvv2014}}, all rules as estimated. Calm and stressed are exhaustion rates
+in the outer terciles of the volatility state, with the underlying counts;
+the ratio is undefined in the limit when a calm tercile records no exhaustion,
+which is why the logit slope is the headline. $\mathrm{pc}_n$ is the largest
+rise in the requirement over $n$ business days; peak/trough is the range of the
+requirement over the observation period.}
+\label{tab:appC2}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llllrrrrrrr}
+\toprule
+Series & $\alpha$ & Rule & Calm \% & Str.\ \% & Counts & Ratio & $\mathrm{pc}_1$ & $\mathrm{pc}_5$ & $\mathrm{pc}_{30}$ & Pk/Tr\\
+\midrule
+UK 25y real & 95 & flat & 1.61 & 12.63 & 6 / 47 & 7.83 & 0.15 & 0.29 & 0.48 & 1.37 \\
+ &  & cond.\ $w{=}1$ & 3.23 & 4.57 & 12 / 17 & 1.42 & 20.46 & 57.22 & 70.49 & 18.65 \\
+ &  & power, $\gamma$ OOS & 2.15 & 6.18 & 8 / 23 & 2.88 & 15.99 & 45.76 & 60.11 & 13.50 \\
+ &  & shrink.\ $w{=}0.629$ & 2.15 & 6.72 & 8 / 25 & 3.12 & 12.87 & 36.01 & 44.46 & 8.94 \\
+\addlinespace
+UK 25y real & 99 & flat & 0.54 & 4.84 & 2 / 18 & 9.00 & 0.89 & 1.07 & 1.71 & 1.61 \\
+ &  & cond.\ $w{=}1$ & 0.81 & 1.08 & 3 / 4 & 1.33 & 33.98 & 95.73 & 117.24 & 19.15 \\
+ &  & power, $\gamma$ OOS & 0.54 & 1.34 & 2 / 5 & 2.50 & 26.24 & 75.15 & 99.54 & 14.42 \\
+ &  & shrinkage w$=$0.517 (matched) & 0.54 & 1.08 & 2 / 4 & 2.00 & 17.63 & 49.83 & 61.22 & 7.39 \\
+\addlinespace
+UK 25y nominal & 95 & flat & 1.23 & 13.02 & 5 / 53 & 10.60 & 0.16 & 0.30 & 0.51 & 1.22 \\
+ &  & cond.\ $w{=}1$ & 5.41 & 6.14 & 22 / 25 & 1.14 & 32.51 & 53.77 & 54.62 & 12.18 \\
+ &  & power, $\gamma$ OOS & 2.95 & 7.37 & 12 / 30 & 2.50 & 20.50 & 35.19 & 45.84 & 8.39 \\
+ &  & shrink.\ $w{=}0.899$ & 4.91 & 6.39 & 20 / 26 & 1.30 & 29.23 & 48.35 & 49.14 & 9.96 \\
+\addlinespace
+EUR AAA 30y & 95 & flat & 0.34 & 10.00 & 1 / 29 & 29.00 & 0.27 & 0.65 & 0.98 & 1.14 \\
+ &  & cond.\ $w{=}1$ & 3.45 & 3.45 & 10 / 10 & 1.00 & 8.00 & 8.83 & 16.15 & 3.87 \\
+ &  & power, $\gamma$ OOS & 3.45 & 4.48 & 10 / 13 & 1.30 & 5.73 & 7.29 & 12.05 & 3.27 \\
+ &  & shrink.\ $w{=}0.5$ & 1.38 & 5.17 & 4 / 15 & 3.75 & 4.00 & 4.48 & 8.09 & 2.01 \\
+\addlinespace
+US 30y (GSW) & 95 & flat & 1.35 & 6.75 & 8 / 40 & 5.00 & 0.44 & 1.22 & 1.42 & 1.48 \\
+ &  & cond.\ $w{=}1$ & 6.91 & 3.37 & 41 / 20 & 0.49 & 8.71 & 18.29 & 31.92 & 4.79 \\
+ &  & power, $\gamma$ OOS & 4.72 & 3.54 & 28 / 21 & 0.75 & 7.26 & 15.02 & 26.09 & 3.88 \\
+ &  & shrink.\ $w{=}0.980$ & 6.41 & 3.37 & 38 / 20 & 0.53 & 8.53 & 17.93 & 31.29 & 4.63 \\
+\addlinespace
+\bottomrule
+\end{tabular}
+\end{table}
