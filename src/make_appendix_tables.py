@@ -11,9 +11,10 @@ Writes to paper/tables/*.tex, one file per table, \\input by paper.tex.
 import pathlib
 import numpy as np
 import pandas as pd
+from paths import LOGS, TABLES
 
-LOGS = pathlib.Path("/home/claude/ldi/logs")
-OUT = pathlib.Path("/home/claude/ldi/paper/tables")
+LOGS = pathlib.Path(LOGS)
+OUT = pathlib.Path(TABLES)
 OUT.mkdir(parents=True, exist_ok=True)
 
 

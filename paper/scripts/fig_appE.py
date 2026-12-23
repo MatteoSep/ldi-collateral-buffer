@@ -1,12 +1,14 @@
 import numpy as np, matplotlib, re
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+import pathlib
+PAPER = pathlib.Path(__file__).resolve().parents[1]
 plt.rcParams.update({'font.family':'DejaVu Serif','font.size':6.6,'axes.linewidth':0.6,
                      'xtick.major.width':0.6,'ytick.major.width':0.6,'legend.frameon':False})
 
 # --- letti direttamente da tables/appE_robustness.tex, nessun ricalcolo -------
 rows=[]
-for ln in open('/home/claude/build/tables/appE_robustness.tex',encoding='utf-8'):
+for ln in open(str(PAPER / 'tables' / 'appE_robustness.tex'),encoding='utf-8'):
     if not re.match(r'^(BASE|R\d+)', ln.strip()): continue
     c=[x.strip() for x in ln.replace('\\\\','').split('&')]
     f=lambda x: float(x.replace('$-$','-').replace('−','-'))
@@ -66,5 +68,5 @@ for a_ in ax:
     for s in ('top','right','left'): a_.spines[s].set_visible(False)
     a_.tick_params(axis='y', length=0)
 fig.tight_layout(pad=0.4)
-fig.savefig('/home/claude/build/figE1.pdf', format='pdf')
+fig.savefig(str(PAPER / 'figE1.pdf'), format='pdf')
 print("salvata")

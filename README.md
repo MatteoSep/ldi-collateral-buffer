@@ -6,6 +6,10 @@
 
 UK defined benefit schemes hedge interest-rate risk with leveraged LDI funds, and UK regulators set a resilience buffer for those hedges as a fixed rise in gilt yields. The confidence level that such a flat buffer actually delivers had never been measured. The paper measures it by applying to the pension buffer the anti-procyclicality toolkit the Bank of England and ESMA already use for central counterparty margin.
 
+![Delivered coverage by volatility state, and the coverage-procyclicality frontier](docs/fig01.png)
+
+*Left: a flat buffer over-covers in calm markets and under-covers in volatile ones; a volatility-scaled buffer is flat at 5%. Right: the price of fixing it, in procyclicality.*
+
 ## Main results
 
 On Bank of England gilt curves, out of sample from 2004 to 2026:
@@ -38,11 +42,28 @@ paper/
 
 Not included. All series are public:
 
-- Bank of England yield curves: daily GLC nominal, real and inflation curves, and OIS (bankofengland.co.uk, "Yield curves").
+- Bank of England daily yield curves (GLC nominal, real, OIS): bankofengland.co.uk, "Yield curves".
 - Federal Reserve: Gürkaynak-Sack-Wright US Treasury curve (`feds200628.csv`).
-- ECB Data Portal: euro area yield curve, 1 to 30 years.
+- ECB Data Portal: euro area AAA yield curve, 1 to 30 years.
 - Pension Protection Fund: Purple Book 2025 and PPF 7800 data.
+
+Put the files in `data/` (or point `LDI_DATA` to another folder). The loaders expect the Bank of England spreadsheets with underscores instead of spaces, e.g. `GLC_Real_daily_data_2016_to_2024.xlsx`, and the ECB exports as `ECB_Data_Portal_<tenor>_*.csv`.
 
 ## Reproduce
 
-Python 3.12, numpy, pandas, scipy, matplotlib, openpyxl; seed 42. The scripts run from `src/` and read raw data from `/mnt/project/` (the original working directory). Point that path to your data folder, then run the `run_*.py` scripts, `make_appendix_tables.py`, and `pdflatex paper.tex` three times from `paper/`.
+```bash
+pip install -r requirements.txt
+cd src
+export LDI_DATA=../data                     # or wherever the raw files are
+python run_evaluation.py                    # main coverage and procyclicality table, about 30 s
+python run_frontier.py                      # coverage-procyclicality frontier
+python run_robustness.py                    # twelve robustness axes
+python make_appendix_tables.py              # writes paper/tables/*.tex from logs/
+cd ../paper && pdflatex paper && pdflatex paper && pdflatex paper
+```
+
+Results go to `logs/` (CSV) and `figures/`. Checked on 23 Dec 2026 with the original data: `run_frontier.py` reproduces the headline numbers exactly (UK 25y real, α = 95%: logit slope 1.664 → 0.146, largest 5-day rise 0.35 → 55.20 bp). Seed 42. `ldi_toolkit.py` reads the PPF 7800 PDF with `pdftotext` (poppler).
+
+## License
+
+MIT for the code. The paper text and figures are © the author.

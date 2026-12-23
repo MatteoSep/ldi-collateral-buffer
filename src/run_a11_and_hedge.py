@@ -38,11 +38,12 @@ import pandas as pd
 from ldi_toolkit import build_boe_panel
 import liabilities as LB
 from liabilities import PB, load_curves, calibrate
+from paths import DATA
 
 pd.set_option("display.width", 200)
 
-real = build_boe_panel("/mnt/project/GLC_Real_daily_data_*.xlsx", verbose=False)
-nom = build_boe_panel("/mnt/project/GLC_Nominal_daily_data_*.xlsx", verbose=False)
+real = build_boe_panel(DATA + "/GLC_Real_daily_data_*.xlsx", verbose=False)
+nom = build_boe_panel(DATA + "/GLC_Nominal_daily_data_*.xlsx", verbose=False)
 
 # proxies for the FTSE Actuaries indices named in A11
 cols_A = [c for c in real.columns if 5.0 <= c <= 15.0]

@@ -34,6 +34,7 @@ import numpy as np
 import pandas as pd
 
 from liabilities import PB, load_curves, calibrate
+from paths import LOGS
 
 pd.set_option("display.width", 220)
 
@@ -48,7 +49,7 @@ A, L = PB["A"], PB["L"]
 FR = A / L
 H0 = 0.9349                          # Figure 5.12 implied baseline hedge ratio
 
-fr = pd.read_csv("/home/claude/ldi/logs/frontier_data.csv")
+fr = pd.read_csv(LOGS + "/frontier_data.csv")
 sel = fr[(fr.series == "UK 25y real") & (fr.alpha == 95.0)]
 
 print("=" * 100)

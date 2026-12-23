@@ -33,6 +33,7 @@ from ldi_toolkit import (build_boe_panel, build_ecb_panel, build_gsw,
                          build_state, buffers, fit_gamma_expanding, H)
 from evaluation import (procyclicality, coverage_logit, terciles, christoffersen,
                         dq_test)
+from paths import DATA, LOGS, FIGS
 
 pd.set_option("display.width", 200)
 WGRID = np.round(np.arange(0.0, 1.0001, 0.05), 4)
@@ -92,8 +93,8 @@ def frontier(state, d1, alpha, gamma=None, target=None, norm="cost"):
 
 
 print("loading")
-real = build_boe_panel("/mnt/project/GLC_Real_daily_data_*.xlsx", verbose=False)
-nom = build_boe_panel("/mnt/project/GLC_Nominal_daily_data_*.xlsx", verbose=False)
+real = build_boe_panel(DATA + "/GLC_Real_daily_data_*.xlsx", verbose=False)
+nom = build_boe_panel(DATA + "/GLC_Nominal_daily_data_*.xlsx", verbose=False)
 ecb = build_ecb_panel()
 gsw = build_gsw()
 SER = {"UK 25y real": real[25.0].dropna(), "UK 25y nominal": nom[25.0].dropna(),
@@ -117,7 +118,7 @@ for lab, s in SER.items():
 
 allf = pd.concat([v.assign(series=k[0], alpha=k[1], norm=k[2])
                   for k, v in OUT.items()], ignore_index=True)
-allf.to_csv("/home/claude/ldi/logs/frontier_data.csv", index=False)
+allf.to_csv(LOGS + "/frontier_data.csv", index=False)
 print("\nwritten logs/frontier_data.csv")
 
 # ------------------------------------------------------------------ figure
@@ -176,7 +177,7 @@ ax[1].set_title("B. four markets, same construction", fontsize=7.5, loc="left")
 ax[1].legend(frameon=False, fontsize=6.5, loc="upper right", handlelength=2.6)
 fig.tight_layout(pad=0.6)
 for ext in ["pdf", "png"]:
-    fig.savefig(f"/home/claude/ldi/figures/fig02_frontier.{ext}", dpi=300,
+    fig.savefig(f"{FIGS}/fig02_frontier.{ext}", dpi=300,
                 bbox_inches="tight",
                 metadata={"Title": "", "Author": "", "Subject": "",
                           "Keywords": "", "Creator": "", "Producer": "",

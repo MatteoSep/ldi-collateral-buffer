@@ -52,6 +52,7 @@ import warnings
 import numpy as np
 import openpyxl
 import pandas as pd
+from paths import DATA
 
 warnings.filterwarnings("ignore")
 
@@ -118,7 +119,7 @@ def build_boe_panel(pattern, verbose=True):
     return p.sort_index(axis=1)
 
 
-def build_ecb_panel(pattern="/mnt/project/ECB_Data_Portal_*.csv"):
+def build_ecb_panel(pattern=DATA + "/ECB_Data_Portal_*.csv"):
     out = []
     for f in sorted(glob.glob(pattern)):
         d = pd.read_csv(f)
@@ -130,7 +131,7 @@ def build_ecb_panel(pattern="/mnt/project/ECB_Data_Portal_*.csv"):
     return p.loc[:, ~p.columns.duplicated()].sort_index().sort_index(axis=1)
 
 
-def build_gsw(path="/mnt/project/feds200628.csv"):
+def build_gsw(path=DATA + "/feds200628.csv"):
     g = pd.read_csv(path, skiprows=9, low_memory=False)
     g["Date"] = pd.to_datetime(g["Date"])
     g = g.set_index("Date").sort_index()
@@ -169,7 +170,7 @@ def read_doc_text(path):
     return out.stdout
 
 
-def build_ppf7800(path="/mnt/project/PPF_7800_data_august_2026.pdf"):
+def build_ppf7800(path=DATA + "/PPF_7800_data_august_2026.pdf"):
     txt = read_doc_text(path)
     pat = re.compile(r"^\s*([A-Z][a-z]{2}-\d{2})\s+([\d,\.]+)\s+([\d,\.]+)"
                      r"\s+(-?[\d,\.]+)\s+([\d\.]+)%")

@@ -10,11 +10,12 @@ import pandas as pd
 from ldi_toolkit import (build_boe_panel, build_state, buffers, evaluate,
                          fit_gamma, fit_gamma_expanding, coverage_logit,
                          _expanding_q, H, BURN)
+from paths import DATA
 
 pd.set_option("display.width", 200)
 
 print("building BoE real panel")
-real = build_boe_panel("/mnt/project/GLC_Real_daily_data_*.xlsx", verbose=False)
+real = build_boe_panel(DATA + "/GLC_Real_daily_data_*.xlsx", verbose=False)
 print(f"  {real.shape[0]} rows x {real.shape[1]} cols, "
       f"{real.index.min().date()} -> {real.index.max().date()}")
 s = real[25.0].dropna()

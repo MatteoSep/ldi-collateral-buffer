@@ -6,13 +6,14 @@ from scipy.optimize import brentq
 from ldi_toolkit import (build_boe_panel, build_ecb_panel, build_gsw,
                          build_state, buffers, fit_gamma, fit_gamma_expanding, H)
 from evaluation import assess
+from paths import DATA, LOGS
 
 pd.set_option("display.width", 250)
 pd.set_option("display.max_columns", 60)
 
 print("loading panels")
-real = build_boe_panel("/mnt/project/GLC_Real_daily_data_*.xlsx", verbose=False)
-nom = build_boe_panel("/mnt/project/GLC_Nominal_daily_data_*.xlsx", verbose=False)
+real = build_boe_panel(DATA + "/GLC_Real_daily_data_*.xlsx", verbose=False)
+nom = build_boe_panel(DATA + "/GLC_Nominal_daily_data_*.xlsx", verbose=False)
 ecb = build_ecb_panel()
 gsw = build_gsw()
 
@@ -72,7 +73,7 @@ for label, s in SERIES.items():
               f"conditional ({t['mean_buf'].iloc[1]:.3f}) ---")
 
 full = pd.concat(ROWS_MAIN, ignore_index=True)
-full.to_csv("/home/claude/ldi/logs/evaluation_table.csv", index=False)
+full.to_csv(LOGS + "/evaluation_table.csv", index=False)
 print("\n\nwritten: logs/evaluation_table.csv")
 
 print("\n" + "=" * 128)

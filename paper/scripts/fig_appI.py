@@ -1,6 +1,8 @@
 import numpy as np, matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+import pathlib
+PAPER = pathlib.Path(__file__).resolve().parents[1]
 plt.rcParams.update({'font.family':'DejaVu Serif','font.size':7.2,'axes.linewidth':0.6,
                      'xtick.major.width':0.6,'ytick.major.width':0.6,'legend.frameon':False})
 B = np.linspace(0, 0.06, 601)
@@ -47,5 +49,5 @@ for a in ax:
     a.grid(True, lw=0.35, color='0.89'); a.set_axisbelow(True)
     for s in ('top','right'): a.spines[s].set_visible(False)
 fig.tight_layout(pad=0.4)
-fig.savefig('/home/claude/build/figI1.pdf', format='pdf')
+fig.savefig(str(PAPER / 'figI1.pdf'), format='pdf')
 print("ok")

@@ -25,6 +25,7 @@ from scipy.stats import beta as beta_dist
 
 from ldi_toolkit import (build_boe_panel, build_ecb_panel, build_gsw,
                          build_state, buffers, H)
+from paths import DATA, LOGS, FIGS
 
 rng = np.random.default_rng(42)
 NB, LBLK = 800, 63
@@ -80,8 +81,8 @@ def rescale_to_coverage(b, f, p):
 
 
 print("loading")
-real = build_boe_panel("/mnt/project/GLC_Real_daily_data_*.xlsx", verbose=False)
-nom = build_boe_panel("/mnt/project/GLC_Nominal_daily_data_*.xlsx", verbose=False)
+real = build_boe_panel(DATA + "/GLC_Real_daily_data_*.xlsx", verbose=False)
+nom = build_boe_panel(DATA + "/GLC_Nominal_daily_data_*.xlsx", verbose=False)
 ecb, gsw = build_ecb_panel(), build_gsw()
 SER = {"UK 25y real": real[25.0].dropna(), "UK 25y nominal": nom[25.0].dropna(),
        "EUR AAA 30y": ecb[30.0].dropna(), "US 30y (GSW)": gsw["SVENY30"].dropna()}
@@ -162,12 +163,12 @@ ax[1].legend(frameon=False, fontsize=6.5, loc="upper left", handlelength=2.6)
 
 fig.tight_layout(pad=0.6)
 for ext in ["pdf", "png"]:
-    fig.savefig(f"/home/claude/ldi/figures/fig01_premise.{ext}", dpi=300,
+    fig.savefig(f"{FIGS}/fig01_premise.{ext}", dpi=300,
                 bbox_inches="tight",
                 metadata={"Title": "", "Author": "", "Subject": "",
                           "Keywords": "", "Creator": "", "Producer": "",
                           "CreationDate": None})
-pd.DataFrame(rows).to_csv("/home/claude/ldi/logs/fig01_quintiles.csv", index=False)
+pd.DataFrame(rows).to_csv(LOGS + "/fig01_quintiles.csv", index=False)
 print("\nwritten figures/fig01_premise.pdf and logs/fig01_quintiles.csv")
 print(pd.DataFrame(rows).round(2).to_string(index=False))
 

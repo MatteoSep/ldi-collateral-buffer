@@ -14,10 +14,11 @@ R14 PLACEBO.  If the flat rule's breaches were predictable from ANY persistent
 import numpy as np, pandas as pd
 from ldi_toolkit import build_boe_panel, build_state, buffers, H
 from evaluation import coverage_logit, terciles
+from paths import DATA
 
 pd.set_option("display.width", 200)
 rng = np.random.default_rng(42)
-real = build_boe_panel("/mnt/project/GLC_Real_daily_data_*.xlsx", verbose=False)
+real = build_boe_panel(DATA + "/GLC_Real_daily_data_*.xlsx", verbose=False)
 S = real[25.0].dropna()
 
 def state_realised(s, win, h=H):

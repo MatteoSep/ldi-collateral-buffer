@@ -14,10 +14,11 @@ from scipy.optimize import brentq
 
 from ldi_toolkit import (build_boe_panel, build_state, buffers, evaluate,
                          fit_gamma, fit_gamma_expanding, coverage_logit, H, BURN)
+from paths import DATA
 
 pd.set_option("display.width", 220)
 
-real = build_boe_panel("/mnt/project/GLC_Real_daily_data_*.xlsx", verbose=False)
+real = build_boe_panel(DATA + "/GLC_Real_daily_data_*.xlsx", verbose=False)
 s = real[25.0].dropna()
 state = build_state(s)
 g_exp = fit_gamma_expanding(state, alpha=95.0)

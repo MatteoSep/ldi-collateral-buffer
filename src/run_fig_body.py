@@ -26,6 +26,7 @@ from scipy.stats import beta as beta_dist
 
 from ldi_toolkit import (build_boe_panel, build_ecb_panel, build_gsw,
                          build_state, buffers, H)
+from paths import DATA, LOGS, FIGS
 
 rng = np.random.default_rng(42)
 # Anonymity: matplotlib stamps its own /Creator, /Producer and /CreationDate
@@ -36,7 +37,7 @@ CLEAN = {"Title": "", "Author": "", "Subject": "", "Keywords": "",
          "Creator": "", "Producer": "", "CreationDate": None}
 
 NB, LBLK = 800, 63
-FIGDIR = "/home/claude/ldi/figures"
+FIGDIR = FIGS
 
 
 def logit_fit(y, x):
@@ -88,8 +89,8 @@ def rescale_to_coverage(b, f, p):
 
 
 print("loading")
-real = build_boe_panel("/mnt/project/GLC_Real_daily_data_*.xlsx", verbose=False)
-nom = build_boe_panel("/mnt/project/GLC_Nominal_daily_data_*.xlsx", verbose=False)
+real = build_boe_panel(DATA + "/GLC_Real_daily_data_*.xlsx", verbose=False)
+nom = build_boe_panel(DATA + "/GLC_Nominal_daily_data_*.xlsx", verbose=False)
 ecb, gsw = build_ecb_panel(), build_gsw()
 SER = {"UK 25y real": real[25.0].dropna(), "UK 25y nominal": nom[25.0].dropna(),
        "EUR AAA 30y": ecb[30.0].dropna(), "US 30y (GSW)": gsw["SVENY30"].dropna()}
@@ -107,7 +108,7 @@ for lab, s in SER.items():
     print(f"  {lab:16s} n={len(f)}  flat {d['flat'].mean()*100:.2f}%  "
           f"cond {d['cond'].mean()*100:.2f}%")
 
-FR = pd.read_csv("/home/claude/ldi/logs/frontier_data.csv")
+FR = pd.read_csv(LOGS + "/frontier_data.csv")
 FR = FR[(FR.norm == "coverage") & (FR.alpha == 95.0)]
 
 plt.rcParams.update({"font.size": 7.5, "font.family": "serif", "axes.grid": True,

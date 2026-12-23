@@ -30,6 +30,7 @@ import pandas as pd
 
 from ldi_toolkit import build_boe_panel, build_ecb_panel, build_gsw, build_state, H
 from evaluation import vol90
+from paths import DATA
 
 pd.set_option("display.width", 200)
 rng = np.random.default_rng(42)
@@ -103,8 +104,8 @@ for share in [0.25, 0.15, 0.10, 0.074, 0.05, 0.02, 0.01]:
 # the actual stressed share under the MVV definition, per market
 print("\n  measured stress share under the Murphy-Vasios-Vause definition")
 print("  (90-day volatility >= mean + 1 sd), and the resulting ENS:")
-real = build_boe_panel("/mnt/project/GLC_Real_daily_data_*.xlsx", verbose=False)
-nom = build_boe_panel("/mnt/project/GLC_Nominal_daily_data_*.xlsx", verbose=False)
+real = build_boe_panel(DATA + "/GLC_Real_daily_data_*.xlsx", verbose=False)
+nom = build_boe_panel(DATA + "/GLC_Nominal_daily_data_*.xlsx", verbose=False)
 ecb = build_ecb_panel()
 gsw = build_gsw()
 SER = {"UK 25y real": real[25.0].dropna(), "UK 25y nominal": nom[25.0].dropna(),

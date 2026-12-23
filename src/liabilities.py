@@ -45,6 +45,7 @@ from scipy.interpolate import CubicSpline
 from scipy.optimize import brentq
 
 from ldi_toolkit import read_boe_sheet
+from paths import DATA
 
 PB = dict(
     L=854.2, A=1068.1,                     # A1, GBP bn
@@ -56,8 +57,8 @@ PB = dict(
 PB["D_target"] = (PB["dL_nom"] + PB["dL_real"]) / PB["L"] / 0.001
 PB["real_share_target"] = PB["dL_real"] / (PB["dL_nom"] + PB["dL_real"])
 
-FILES = {"nominal": "/mnt/project/GLC_Nominal_daily_data_2025_to_present.xlsx",
-         "real": "/mnt/project/GLC_Real_daily_data_2025_to_present.xlsx"}
+FILES = {"nominal": DATA + "/GLC_Nominal_daily_data_2025_to_present.xlsx",
+         "real": DATA + "/GLC_Real_daily_data_2025_to_present.xlsx"}
 
 
 # --------------------------------------------------------------- curves

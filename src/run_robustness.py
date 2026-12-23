@@ -32,6 +32,7 @@ from ldi_toolkit import (build_boe_panel, build_state, buffers, block_bootstrap_
                          BURN, LAM)
 from evaluation import (procyclicality, coverage_logit, terciles, christoffersen,
                         dq_test, vol90)
+from paths import DATA, LOGS
 
 pd.set_option("display.width", 250)
 pd.set_option("display.max_columns", 40)
@@ -111,9 +112,9 @@ def row(tag, r):
 
 
 print("loading panels")
-real = build_boe_panel("/mnt/project/GLC_Real_daily_data_*.xlsx", verbose=False)
-nom = build_boe_panel("/mnt/project/GLC_Nominal_daily_data_*.xlsx", verbose=False)
-ois = build_boe_panel("/mnt/project/OIS_daily_data_*.xlsx", verbose=False)
+real = build_boe_panel(DATA + "/GLC_Real_daily_data_*.xlsx", verbose=False)
+nom = build_boe_panel(DATA + "/GLC_Nominal_daily_data_*.xlsx", verbose=False)
+ois = build_boe_panel(DATA + "/OIS_daily_data_*.xlsx", verbose=False)
 
 S = real[25.0].dropna()
 BASE_state = build_state(S, lam=LAM, h=5)
@@ -194,7 +195,7 @@ rows.append(row(f"R9  OIS {ois.columns.max():.0f}y, N={len(sto)}, burn 500",
                 assess(sto, d1o, burn=500)))
 
 T = pd.DataFrame(rows)
-T.to_csv("/home/claude/ldi/logs/robustness.csv", index=False)
+T.to_csv(LOGS + "/robustness.csv", index=False)
 show = ["variant", "n_win", "flat_buf", "flat_rate", "flat_z", "flat_ratio",
         "flat_nlo", "flat_nhi", "cond_buf", "cond_rate", "cond_z", "cond_ratio",
         "cond_nlo", "cond_nhi", "cost", "flat_pc5d", "cond_pc5d", "VERDICT"]
